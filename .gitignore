@@ -1,0 +1,14 @@
+# WorkBuddy 项目元数据与临时文件
+.workbuddy/
+.tmp_*
+
+# 本地 SQLite 数据库、归档与日志（含真实业务数据，不入库）
+data/*.db
+data/*.db-*
+data/archives/
+data/logs/
+
+# Python 运行缓存
+__pycache__/
+*.py[cod]
+.venv/

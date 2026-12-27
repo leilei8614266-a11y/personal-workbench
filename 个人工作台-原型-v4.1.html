@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>个人工作台（行李业务版）· 多主题原型 v4.1</title>
+<style>
+  /* ============================================================
+     设计 Token 体系 v4.0 · 4 套主题（经典深蓝 / 暮夜暗色 / 墨绿松石 / 暖阳琥珀）
+     设计基调：精密密度 + 沉稳信任；70% 中性基底 + 20% 主题分类色 + 10% 语义强调色
+     色彩分工：分类色板(--cat-1..7)用于维度区分；语义色(ok/warn/danger)仅用于涨跌/达标/告警，互不串色
+     分类色随主题联动，纯本地渲染，无外部字体或资源依赖
+     ============================================================ */
+  :root, :root[data-theme="classic"]{
+    --nav-bg:#17345c; --nav-bg-deep:#102746; --nav-hover:#224a7e; --nav-active:#2b5b96;
+    --nav-text:#d6e2f2; --nav-muted:#9db4d0; --nav-title:#ffffff; --nav-border:rgba(255,255,255,.08);
+    --nav-local:#bfe3d4; --nav-dot:#43c790;
+    --bg:#f3f6fa; --card:#ffffff; --card-subtle:#fbfcfe; --surface-2:#f8fafd; --bar-track:#eef2f7;
+    --line:#e3e9f2; --line-strong:#d2dce8; --divider:#f0f3f8;
+    --text:#1e2b3c; --text-strong:#1c2b3d; --text-body:#243447; --muted:#5c6d82; --faint:#616e81;
+    --accent:#2563a8; --accent-hover:#1e548c; --accent-soft:#eaf2fc; --accent-border:#d3e3f7; --on-accent:#ffffff;
+    --ok:#1d7a5f; --ok-soft:#e8f6f0; --ok-border:#c6e8da; --ok-ink:#155c47; --ok-strong:#12805c;
+    --warn:#9e5e00; --warn-soft:#fff5e6; --warn-border:#f2d9ae; --warn-ink:#7a4d08;
+    --danger:#b53b3b; --danger-soft:#fdeeee; --danger-border:#efc9c9; --danger-ink:#8c2f2f; --danger-strong:#c0392b;
+    --mock:#7c3aed; --mock-soft:#f3e8ff; --mock-border:#e4d0fb;
+    --memo-bg:#fffdf4; --memo-border:#f3e8c8; --memo-meta:#796c47;
+    --neutral-tag-c:#586f8f; --neutral-tag-soft:#e9eff8;
+    --shadow:0 1px 3px rgba(20,45,80,.06),0 1px 2px rgba(20,45,80,.04);
+    --shadow-hover:0 6px 18px rgba(20,45,80,.10);
+    --modal-mask:rgba(16,39,70,.45); --modal-shadow:0 18px 48px rgba(16,39,70,.25);
+    --cat-1:#2563a8; --cat-1-soft:#eaf2fc; --cat-2:#0e6e67; --cat-2-soft:#e5f4f1;
+    --cat-3:#b25209; --cat-3-soft:#fdf0e2; --cat-4:#7c3aed; --cat-4-soft:#f3ecff;
+    --cat-5:#be185d; --cat-5-soft:#fceaf2; --cat-6:#0e7490; --cat-6-soft:#e5f6fa;
+    --cat-7:#4f46e5; --cat-7-soft:#ececff;
+    --bg-glow:#e4eefb;
+    --toast-bg:#1e3a5f; --focus-ring:#4d90d6;
+    --radius:10px; --transition:180ms ease; color-scheme:light;
+  }
+  :root[data-theme="night"]{
+    --nav-bg:#080d16; --nav-bg-deep:#050911; --nav-hover:#142238; --nav-active:#1a3352;
+    --nav-text:#c2d2e8; --nav-muted:#8ba2c0; --nav-title:#f1f6fd; --nav-border:rgba(255,255,255,.07);
+    --nav-local:#8ee2c2; --nav-dot:#34d399;
+    --bg:#0b0f17; --card:#121a28; --card-subtle:#162033; --surface-2:#1a2538; --bar-track:#24324a;
+    --line:#25334b; --line-strong:#344763; --divider:#1e2b40;
+    --text:#e4ecf8; --text-strong:#f3f7fd; --text-body:#dbe6f5; --muted:#9aabc4; --faint:#8fa2bd;
+    --accent:#60a5fa; --accent-hover:#3b82f6; --accent-soft:#1b3355; --accent-border:#2b4e7e; --on-accent:#081426;
+    --ok:#34d399; --ok-soft:#12352e; --ok-border:#1d5647; --ok-ink:#6ee7b7; --ok-strong:#34d399;
+    --warn:#fbbf24; --warn-soft:#3b2a10; --warn-border:#61441a; --warn-ink:#fcd34d;
+    --danger:#f87171; --danger-soft:#3e1d24; --danger-border:#6b2d36; --danger-ink:#fca5a5; --danger-strong:#f87171;
+    --mock:#c084fc; --mock-soft:#33214c; --mock-border:#543478;
+    --memo-bg:#2b2616; --memo-border:#4a3f1f; --memo-meta:#c9b47a;
+    --neutral-tag-c:#9db4d0; --neutral-tag-soft:#24334f;
+    --shadow:0 1px 4px rgba(0,0,0,.28); --shadow-hover:0 8px 22px rgba(0,0,0,.38);
+    --modal-mask:rgba(2,6,15,.72); --modal-shadow:0 20px 56px rgba(0,0,0,.55);
+    --cat-1:#60a5fa; --cat-1-soft:#142a47; --cat-2:#34d399; --cat-2-soft:#10352e;
+    --cat-3:#fbbf24; --cat-3-soft:#3b2a10; --cat-4:#c084fc; --cat-4-soft:#2f1f4a;
+    --cat-5:#f472b6; --cat-5-soft:#3c1c33; --cat-6:#22d3ee; --cat-6-soft:#10343e;
+    --cat-7:#93c5fd; --cat-7-soft:#1b2a4a;
+    --bg-glow:#13243d;
+    --toast-bg:#2563a8; --focus-ring:#93c5fd; color-scheme:dark;
+  }
+  :root[data-theme="forest"]{
+    --nav-bg:#103a35; --nav-bg-deep:#0b2b27; --nav-hover:#18534b; --nav-active:#1d665c;
+    --nav-text:#cfe8e3; --nav-muted:#94bbb4; --nav-title:#f2fbf9; --nav-border:rgba(255,255,255,.08);
+    --nav-local:#a7e8d5; --nav-dot:#34d399;
+    --bg:#f1f6f4; --card:#ffffff; --card-subtle:#f7fbf9; --surface-2:#edf5f2; --bar-track:#e0ece7;
+    --line:#d6e6e0; --line-strong:#bcd4cc; --divider:#e6f0ec;
+    --text:#17312c; --text-strong:#102823; --text-body:#1e3933; --muted:#536f68; --faint:#576d67;
+    --accent:#0f766e; --accent-hover:#0b5d56; --accent-soft:#e2f4f0; --accent-border:#bce2d9; --on-accent:#ffffff;
+    --ok:#15803d; --ok-soft:#e7f6ed; --ok-border:#c3e6d0; --ok-ink:#166534; --ok-strong:#15803d;
+    --warn:#aa4e09; --warn-soft:#fef3e2; --warn-border:#f3d8ae; --warn-ink:#92400e;
+    --danger:#b91c1c; --danger-soft:#fdecec; --danger-border:#f2caca; --danger-ink:#991b1b; --danger-strong:#b91c1c;
+    --mock:#7c3aed; --mock-soft:#f3e8ff; --mock-border:#e4d0fb;
+    --memo-bg:#fffdf4; --memo-border:#f3e8c8; --memo-meta:#746844;
+    --neutral-tag-c:#4b6b64; --neutral-tag-soft:#e6f1ed;
+    --shadow:0 1px 3px rgba(16,58,53,.06),0 1px 2px rgba(16,58,53,.04);
+    --shadow-hover:0 6px 18px rgba(16,58,53,.10);
+    --modal-mask:rgba(11,43,39,.45); --modal-shadow:0 18px 48px rgba(11,43,39,.25);
+    --cat-1:#0f766e; --cat-1-soft:#e2f4f0; --cat-2:#2f7a4d; --cat-2-soft:#e7f4ea;
+    --cat-3:#b25209; --cat-3-soft:#fdf0e2; --cat-4:#7c4dbd; --cat-4-soft:#f1eafb;
+    --cat-5:#b5446e; --cat-5-soft:#fbeaf1; --cat-6:#2563a8; --cat-6-soft:#e8f1ff;
+    --cat-7:#0e7490; --cat-7-soft:#e5f6fa;
+    --bg-glow:#dceee8;
+    --toast-bg:#103a35; --focus-ring:#14b8a6;
+  }
+  :root[data-theme="amber"]{
+    --nav-bg:#4a2d1b; --nav-bg-deep:#362013; --nav-hover:#633c24; --nav-active:#7a4b2d;
+    --nav-text:#f2dfcc; --nav-muted:#c9ab90; --nav-title:#fff7ee; --nav-border:rgba(255,255,255,.09);
+    --nav-local:#bfe6cf; --nav-dot:#4ade80;
+    --bg:#faf6f1; --card:#fffdf9; --card-subtle:#fdf9f4; --surface-2:#f8f1e8; --bar-track:#efe4d6;
+    --line:#e8dccd; --line-strong:#d7c4ad; --divider:#f1e8dd;
+    --text:#35271c; --text-strong:#2a1d13; --text-body:#3d2d20; --muted:#745d4b; --faint:#766351;
+    --accent:#ab550b; --accent-hover:#a44e08; --accent-soft:#fdeee0; --accent-border:#f2d3b5; --on-accent:#ffffff;
+    --ok:#1d7a5f; --ok-soft:#e8f6f0; --ok-border:#c6e8da; --ok-ink:#155c47; --ok-strong:#12805c;
+    --warn:#9e5e00; --warn-soft:#fff5e6; --warn-border:#f2d9ae; --warn-ink:#7a4d08;
+    --danger:#b53b3b; --danger-soft:#fdeeee; --danger-border:#efc9c9; --danger-ink:#8c2f2f; --danger-strong:#c0392b;
+    --mock:#7c3aed; --mock-soft:#f3e8ff; --mock-border:#e4d0fb;
+    --memo-bg:#fffaf0; --memo-border:#f0dfb8; --memo-meta:#716543;
+    --neutral-tag-c:#6d5b4b; --neutral-tag-soft:#f1e8de;
+    --shadow:0 1px 3px rgba(74,45,27,.06),0 1px 2px rgba(74,45,27,.04);
+    --shadow-hover:0 6px 18px rgba(74,45,27,.10);
+    --modal-mask:rgba(54,32,19,.45); --modal-shadow:0 18px 48px rgba(54,32,19,.25);
+    --cat-1:#ab550b; --cat-1-soft:#fdeee0; --cat-2:#1d7a5f; --cat-2-soft:#e8f6f0;
+    --cat-3:#2563a8; --cat-3-soft:#eaf2fc; --cat-4:#7c4dbd; --cat-4-soft:#f1eafb;
+    --cat-5:#b5446e; --cat-5-soft:#fbeaf1; --cat-6:#0f766e; --cat-6-soft:#e2f4f0;
+    --cat-7:#9a5b17; --cat-7-soft:#fbf0e0;
+    --bg-glow:#f5e9d9;
+    --toast-bg:#4a2d1b; --focus-ring:#ea580c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:radial-gradient(1100px 520px at 86% -8%, var(--bg-glow), transparent 68%), var(--bg);
+    background-attachment:fixed;color:var(--text);font-size:14px;line-height:1.55;
+    min-width:1280px;
+    transition:background-color var(--transition),color var(--transition);
+  }
+  button,input,select,textarea{font:inherit;color:inherit;}
+  input[type=date],input[type=time],input[type=month]{background:var(--card);color:var(--muted);border:1px solid var(--line);}
+  button{cursor:pointer;}
+  :focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
+  ::selection{background:var(--accent-soft);color:var(--accent);}
+
+  /* 整体框架 FR-01 */
+  .app{display:flex;min-height:100vh;}
+  .sidebar{
+    width:228px;flex:0 0 228px;background:var(--nav-bg);color:var(--nav-text);
+    display:flex;flex-direction:column;position:sticky;top:0;height:100vh;
+    transition:background-color var(--transition),color var(--transition);
+  }
+  .brand{
+    padding:22px 20px 18px;background:var(--nav-bg-deep);border-bottom:1px solid var(--nav-border);
+  }
+  .brand-title{font-size:18px;font-weight:700;color:var(--nav-title);letter-spacing:-.025em;}
+  .brand-sub{font-size:11px;color:var(--nav-muted);margin-top:4px;}
+  .nav{padding:12px 10px;flex:1;overflow-y:auto;}
+  .nav-group-title{font-size:11px;color:var(--nav-muted);padding:8px 12px 6px;letter-spacing:.06em;opacity:.72;}
+  .nav-item{
+    position:relative;display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;
+    color:var(--nav-text);padding:10px 12px;border-radius:7px;text-align:left;margin-bottom:3px;
+    font-size:13px;transition:background-color var(--transition),color var(--transition);
+  }
+  .nav-item:hover{background:var(--nav-hover);color:var(--nav-title);}
+  .nav-item:active{transform:translateY(1px);}
+  .nav-item.active{background:var(--nav-active);color:var(--nav-title);font-weight:600;}
+  .nav-item.active::before{
+    content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;
+    background:var(--accent);
+  }
+  .nav-item .ico{width:18px;height:18px;flex:0 0 18px;display:inline-flex;align-items:center;justify-content:center;opacity:.9;}
+  .nav-item .ico svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .sidebar-foot{
+    padding:12px 16px;font-size:11px;color:var(--nav-muted);border-top:1px solid var(--nav-border);
+    background:var(--nav-bg-deep);line-height:1.6;
+  }
+  .local-badge{display:inline-flex;align-items:center;gap:6px;color:var(--nav-local);}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--nav-dot);display:inline-block;}
+
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .topbar{
+    height:60px;background:var(--card);border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;padding:0 26px;
+    position:sticky;top:0;z-index:5;
+    transition:background-color var(--transition),border-color var(--transition);
+  }
+  .topbar-left{display:flex;align-items:baseline;gap:12px;}
+  .page-title{font-size:20px;font-weight:700;margin:0;color:var(--text-strong);letter-spacing:-.025em;}
+  .page-hint{font-size:12px;color:var(--muted);}
+  .topbar-right{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);}
+  .pill{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+    background:var(--bar-track);color:var(--muted);font-size:11px;font-weight:500;
+  }
+  .pill.warn{background:var(--warn-soft);color:var(--warn-ink);}
+  .pill.ok{background:var(--ok-soft);color:var(--ok-ink);}
+  .pill.gray{background:var(--bar-track);color:var(--muted);}
+  .pill.accent{background:var(--accent-soft);color:var(--accent);}
+  .pill.danger{background:var(--danger-soft);color:var(--danger-ink);}
+  .pill.mock{background:var(--bar-track);color:var(--muted);border:1px solid var(--line-strong);}
+
+  /* 主题切换器 */
+  .theme-wrap{position:relative;}
+  .theme-trigger{
+    display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--card-subtle);color:var(--text);
+    font-size:12px;font-weight:500;transition:all var(--transition);
+  }
+  .theme-trigger:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+  .theme-trigger:active{transform:translateY(1px);}
+  .theme-trigger svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .theme-trigger .caret{width:12px;height:12px;opacity:.7;}
+  .theme-popover{
+    display:none;position:absolute;right:0;top:calc(100% + 8px);width:248px;z-index:12;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--modal-shadow);padding:8px;
+  }
+  .theme-popover.show{display:block;animation:popIn 140ms ease-out;}
+  @keyframes popIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:translateY(0);}}
+  .theme-pop-title{font-size:11px;color:var(--faint);padding:6px 8px 8px;letter-spacing:.4px;}
+  .theme-opt{
+    display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;
+    padding:8px;border-radius:8px;text-align:left;transition:background-color var(--transition);
+  }
+  .theme-opt:hover{background:var(--card-subtle);}
+  .theme-opt.active{background:var(--accent-soft);}
+  .theme-swatches{display:flex;flex:0 0 auto;gap:2px;}
+  .theme-swatches i{width:14px;height:22px;border-radius:4px;border:1px solid var(--line);display:block;}
+  .theme-swatches i:first-child{border-radius:4px 2px 2px 4px;}
+  .theme-swatches i:last-child{border-radius:2px 4px 4px 2px;}
+  .theme-opt-body{flex:1;min-width:0;}
+  .theme-opt-name{font-size:13px;font-weight:600;color:var(--text-strong);}
+  .theme-opt-desc{font-size:11px;color:var(--muted);}
+  .theme-check{width:16px;height:16px;color:var(--accent);opacity:0;flex:0 0 16px;}
+  .theme-opt.active .theme-check{opacity:1;}
+  .theme-check svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;}
+
+  .content{padding:24px 28px 40px;flex:1;}
+  .section{display:none;}
+  .section.active{display:block;}
+
+  /* 卡片与栅格：4px 网格 + Bento 权重分配 */
+  .grid{display:grid;gap:16px;}
+  .grid-1{grid-template-columns:1fr;}
+  .grid-2{grid-template-columns:1.35fr 1fr;}
+  .grid-4{grid-template-columns:1fr 1fr 1.3fr 1.15fr;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:20px;
+    transition:background-color var(--transition),border-color var(--transition),box-shadow var(--transition);
+  }
+  .card:hover{box-shadow:var(--shadow-hover);}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .card-title{font-size:15px;font-weight:700;margin:0;display:flex;align-items:center;gap:8px;color:var(--text-strong);letter-spacing:-.015em;}
+  .card-title .mark{width:3px;height:15px;background:var(--c,var(--accent));border-radius:2px;display:inline-block;}
+  .card-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .sub{font-size:12px;color:var(--muted);font-weight:400;}
+  .btn{
+    border:1px solid var(--line);background:var(--card);border-radius:6px;padding:5px 11px;font-size:12px;
+    color:var(--text);transition:all var(--transition);
+  }
+  .btn:hover{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent);}
+  .btn:active{transform:translateY(1px);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent);}
+  .btn.sm{padding:3px 9px;font-size:12px;}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;}
+
+  /* 指标卡片：Bento 主卡 + 辅卡，统一中性表面与单一强调色 */
+  .metric-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;}
+  .metric-grid-5{grid-template-columns:2fr 1fr 1fr 1fr 1fr;}
+  .metric-target{font-size:11px;color:var(--muted);margin-top:4px;}
+  .metric-target strong{color:var(--text-body);font-weight:600;}
+  .metric-rate{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:8px;}
+  .metric-rate .r-num{font-size:12px;font-weight:700;color:var(--text-body);white-space:nowrap;font-variant-numeric:tabular-nums;}
+  .metric-rate .metric-bar{flex:1;margin-top:0;}
+  .metric-bar{height:6px;background:var(--bar-track);border-radius:999px;overflow:hidden;margin-top:4px;}
+  .metric-bar span{display:block;height:100%;border-radius:999px;background:var(--c,var(--accent));}
+  .title-ico{
+    width:24px;height:24px;flex:0 0 24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--c-soft,var(--accent-soft));color:var(--c,var(--accent));
+  }
+  .title-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .todo-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:12px;color:var(--muted);}
+  .todo-filter input[type=date],.todo-filter select{border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;background:var(--card);}
+  .todo-date{font-size:11px;color:var(--faint);white-space:nowrap;}
+  .metric{
+    border:1px solid var(--line);border-radius:8px;padding:16px;background:var(--card-subtle);
+    min-height:104px;display:flex;flex-direction:column;justify-content:space-between;
+    transition:border-color var(--transition),background-color var(--transition);
+  }
+  .metric-name{font-size:12px;color:var(--muted);line-height:1.4;}
+  .metric-val{font-size:22px;font-weight:700;color:var(--text-strong);margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .metric-val.missing{font-size:14px;color:var(--warn-ink);font-weight:500;}
+  .metric-yoy{font-size:10px;font-weight:400;color:var(--faint);margin-left:6px;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;}
+  .metric-meta{font-size:11px;color:var(--faint);margin-top:4px;}
+  /* 月份切换器 */
+  .month-switch{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--card);overflow:hidden;height:27px;}
+  .month-switch button{border:0;background:transparent;color:var(--muted);font-size:14px;line-height:1;padding:0 8px;height:100%;transition:all var(--transition);}
+  .month-switch button:hover{background:var(--accent-soft);color:var(--accent);}
+  .month-switch button:active{transform:translateY(1px);}
+  .month-switch input[type=month]{border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-radius:0;background:var(--card);color:var(--text);font-size:11px;padding:2px 5px;width:118px;height:100%;}
+  .month-switch input[type=month]:focus{outline:none;}
+  .metric:hover{border-color:var(--accent-border);}
+  .metric.primary{background:var(--accent-soft);border-color:var(--accent-border);}
+  .metric.primary .metric-name{color:var(--accent);font-weight:600;font-size:13px;}
+  .metric.primary .metric-val{font-size:28px;color:var(--accent);}
+
+  /* 筛选条 */
+  .filter-bar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px;
+  }
+  .filter-bar label{font-size:12px;color:var(--muted);}
+  .filter-bar input,.filter-bar select{
+    border:1px solid var(--line);border-radius:6px;background:var(--card);padding:5px 9px;font-size:13px;
+  }
+  label[for="homeDate"]{font-size:10px;}
+  #homeDate{font-size:11px;padding:4px 7px;}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card);}
+  .seg button{border:0;background:transparent;padding:5px 13px;font-size:12px;color:var(--muted);transition:all var(--transition);}
+  .seg button.active{background:var(--accent);color:var(--on-accent);}
+
+  /* 表格：sticky 表头 + 行悬浮反馈 + 数字列等宽 */
+  table{width:100%;border-collapse:collapse;font-size:13px;}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;}
+  th{position:sticky;top:0;z-index:1;background:var(--surface-2);color:var(--muted);font-weight:600;font-size:12px;}
+  tbody tr:hover{background:var(--surface-2);}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  tr:last-child td{border-bottom:0;}
+  .missing-cell{color:var(--warn-ink);font-size:12px;}
+  .table-note{font-size:11px;color:var(--muted);margin-top:8px;}
+
+  /* 列表类板块 */
+  .list{list-style:none;margin:0;padding:0;}
+  .list-item{
+    display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px dashed var(--line);
+  }
+  .list-item:last-child{border-bottom:0;}
+  .list-item input[type=checkbox]{margin-top:3px;width:15px;height:15px;accent-color:var(--accent);}
+  .todo-prio{
+    width:21px;height:21px;flex:0 0 21px;margin-top:1px;border-radius:6px;
+    background:var(--p-soft);color:var(--p);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+  }
+  .todo-prio svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .prio-picker{display:flex;gap:8px;}
+  .prio-opt{
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    border:1px solid var(--line);border-radius:7px;padding:7px 6px;background:var(--card-subtle);
+    font-size:12px;font-weight:600;color:var(--p);cursor:pointer;
+  }
+  .prio-opt svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .prio-opt.active{border-color:var(--p);background:var(--p-soft);}
+  .item-text{flex:1;min-width:0;}
+  .item-text.done{text-decoration:line-through;color:var(--faint);}
+  .item-tag{font-size:11px;color:var(--c,var(--muted));background:var(--c-soft,var(--bar-track));border-radius:4px;padding:1px 6px;white-space:nowrap;}
+  .timeline{list-style:none;margin:0;padding:0 0 0 12px;border-left:2px solid var(--line-strong);}
+  .timeline li{position:relative;padding:0 0 12px 14px;}
+  .timeline li:last-child{padding-bottom:0;}
+  .timeline li::before{display:none;}
+  .tl-ico{
+    position:absolute;left:-23px;top:2px;width:22px;height:22px;border-radius:7px;
+    background:var(--c-soft);color:var(--c);border:2px solid var(--card);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 0 1px var(--c-soft);
+  }
+  .tl-ico svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .time{font-size:12px;color:var(--accent);font-weight:600;}
+  .progress-row{margin-bottom:12px;}
+  .progress-row:last-child{margin-bottom:0;}
+  .progress-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;}
+  .bar{height:7px;background:var(--bar-track);border-radius:999px;overflow:hidden;}
+  .bar span{display:block;height:100%;background:var(--c,var(--accent));border-radius:999px;}
+  .memo{background:var(--memo-bg);border:1px solid var(--memo-border);border-radius:7px;padding:9px 11px;margin-bottom:8px;font-size:13px;}
+  .memo:last-child{margin-bottom:0;}
+  .memo .memo-meta{font-size:11px;color:var(--memo-meta);margin-top:4px;}
+
+  /* 截图风格：今日待办清单 + 今日日程安排 */
+  .todo-card,.sch-card{padding:20px;}
+  .todo-head,.sch-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+  .todo-head h2,.sch-head h2{font-size:20px;font-weight:700;margin:0;color:var(--text-strong);letter-spacing:-.025em;display:inline-flex;align-items:baseline;gap:6px;}
+  .todo-head h2 .title-ico{width:22px;height:22px;flex:0 0 22px;align-self:center;}
+  .todo-head .count{font-size:18px;font-weight:700;color:var(--muted);}
+  .btn-new-task{
+    border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);border-radius:6px;
+    padding:6px 13px;font-size:12px;font-weight:600;transition:all var(--transition);
+  }
+  .btn-new-task:hover{background:var(--accent-hover);border-color:var(--accent-hover);}
+  .btn-new-task:active{transform:translateY(1px);}
+  .sch-link{border:0;background:transparent;color:var(--faint);font-size:12px;padding:4px 2px;display:inline-flex;align-items:center;gap:4px;}
+  .sch-link:hover{color:var(--accent);}
+  .sch-link:active{transform:translateY(1px);}
+  .todo-rows{list-style:none;margin:0;padding:0;}
+  .todo-row{
+    display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--divider);
+    transition:background-color var(--transition);
+  }
+  .todo-row:last-child{border-bottom:0;}
+  .td-check{
+    width:18px;height:18px;flex:0 0 18px;border:1.5px solid var(--line-strong);border-radius:5px;background:var(--card);
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:all var(--transition);
+  }
+  .td-check:hover{border-color:var(--accent);}
+  .td-check.checked{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .td-check.checked.green{background:var(--ok);border-color:var(--ok);color:var(--on-accent);}
+  .td-check svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;display:none;}
+  .td-check.checked svg{display:block;}
+  .td-ico{
+    width:20px;height:20px;flex:0 0 20px;border-radius:5px;
+    background:var(--c-soft,var(--bar-track));color:var(--c,var(--muted));
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .td-ico svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .td-text{flex:1;min-width:0;font-size:13px;color:var(--text-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .td-text.done{color:var(--faint);}
+  .td-tag{
+    flex:0 0 auto;font-size:11px;font-weight:500;padding:3px 11px;border-radius:999px;
+    background:var(--bar-track);color:var(--muted);white-space:nowrap;
+  }
+  .td-time{width:44px;flex:0 0 44px;text-align:right;font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums;}
+  .todo-mini-bar{
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;
+    border-bottom:1px solid var(--divider);font-size:11px;color:var(--faint);
+  }
+  .home-two-col{display:grid;grid-template-columns:1.08fr 1fr;gap:16px;margin-bottom:16px;align-items:stretch;}
+  .todo-mini-bar input[type=date]{border:1px solid var(--line);border-radius:5px;padding:3px 7px;font-size:11px;background:var(--card);color:var(--muted);}
+  .todo-mini-bar button{border:0;background:transparent;color:var(--muted);font-size:11px;padding:2px 5px;border-radius:4px;}
+  .todo-mini-bar button:hover{background:var(--bar-track);color:var(--accent);}
+  .todo-mini-bar button:active{transform:translateY(1px);}
+  .todo-mini-bar .sep{color:var(--line-strong);}
+
+  .sch-list{list-style:none;margin:0;padding:0 0 0 1px;position:relative;}
+  .sch-list::before{content:"";position:absolute;left:5px;top:12px;bottom:12px;width:1px;background:var(--line);}
+  .sch-row{display:flex;align-items:center;gap:12px;padding:9px 0;position:relative;}
+  .sch-dot{
+    width:11px;height:11px;flex:0 0 11px;border-radius:50%;background:var(--card);
+    border:2px solid var(--c,var(--accent));box-shadow:0 0 0 3px var(--card);position:relative;z-index:1;margin-left:0;
+  }
+  .sch-time{width:104px;flex:0 0 104px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+  .sch-ico{width:22px;flex:0 0 22px;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;}
+  .sch-ico svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+  .sch-text{font-size:13px;color:var(--text-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+  /* 截图风格：本周复盘 */
+  .review-card{padding:20px;display:flex;flex-direction:column;}
+  .review-head h2{font-size:20px;font-weight:700;margin:0;color:var(--text-strong);letter-spacing:-.025em;}
+  .review-list{list-style:none;margin:14px 0 16px;padding:0;flex:1;}
+  .review-list li{display:flex;align-items:center;gap:11px;padding:9px 0;font-size:13px;color:var(--text-body);}
+  .review-ico{
+    width:20px;height:20px;flex:0 0 20px;border-radius:50%;background:var(--c,var(--accent));color:var(--on-accent);
+    display:inline-flex;align-items:center;justify-content:center;
+    box-shadow:0 1px 3px rgba(0,0,0,.14);
+  }
+  .review-ico svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .btn-review{
+    width:calc(100% - 30px);align-self:center;border:1px solid var(--accent);border-radius:22px;background:var(--accent);color:var(--on-accent);
+    padding:12px 18px;font-size:15px;font-weight:600;letter-spacing:-.01em;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    box-shadow:0 4px 12px rgba(0,0,0,.14);transition:all var(--transition);
+  }
+  .btn-review:hover{background:var(--accent-hover);border-color:var(--accent-hover);}
+  .btn-review:active{transform:translateY(1px);}
+  .btn-review svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;}
+  .review-note{font-size:11px;color:var(--faint);text-align:center;margin-top:8px;}
+
+  /* 投诉数据分析（参考截图样式，色彩收敛为中性 + 语义色） */
+  .ca-card{padding:20px;}
+  .ca-head{margin-bottom:10px;}
+  .ca-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:8px 0 14px;border-bottom:1px solid var(--divider);padding-bottom:14px;}
+  .ca-kpi{padding:2px 12px;border-left:2px solid var(--line-strong);}
+  .ca-kpi:first-child{padding-left:2px;border-left:0;}
+  .ca-kpi.semantic{border-left-color:var(--c);}
+  .ca-kpi .k-label{font-size:11px;color:var(--faint);}
+  .ca-kpi .k-val{font-size:22px;font-weight:700;color:var(--text-strong);line-height:1.35;margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .ca-kpi.semantic .k-val{color:var(--c);}
+  .ca-kpi .k-sub{font-size:10px;color:var(--faint);white-space:nowrap;}
+  .ca-subtitle{font-size:12px;font-weight:600;color:var(--text-body);margin-bottom:10px;}
+  .ca-bar-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:11px;color:var(--text-body);}
+  .ca-bar-row .s-name{flex:0 0 112px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .ca-bar-track{flex:1;height:9px;background:var(--bar-track);border-radius:2px;overflow:hidden;}
+  .ca-bar-fill{height:100%;border-radius:2px;background:var(--c,var(--accent));}
+  .ca-bar-row .s-val{flex:0 0 26px;text-align:right;font-weight:600;color:var(--text-body);font-variant-numeric:tabular-nums;}
+  .ca-note{font-size:11px;color:var(--faint);margin-top:10px;line-height:1.6;}
+
+  /* 工具入口 */
+  .tool-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .tool-card{
+    border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--card-subtle);
+    text-align:left;display:flex;align-items:flex-start;gap:11px;transition:all var(--transition);
+  }
+  .tool-card:hover{border-color:var(--accent-border);background:var(--accent-soft);transform:translateY(-1px);}
+  .tool-card:active{transform:translateY(0);}
+  .tool-icon{
+    width:36px;height:36px;flex:0 0 36px;border-radius:9px;
+    background:var(--c-soft,var(--bar-track));color:var(--c,var(--accent));
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tool-icon svg{
+    width:20px;height:20px;fill:none;stroke:currentColor;
+    stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  }
+  .tool-body{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .tool-card .t-name{font-weight:600;font-size:13px;color:var(--text-strong);}
+  .tool-card .t-desc{font-size:11px;color:var(--muted);}
+
+  /* 空状态与提示 */
+  .empty{
+    text-align:center;padding:24px 12px;color:var(--muted);font-size:13px;
+    border:1px dashed var(--line-strong);border-radius:8px;background:var(--card-subtle);
+  }
+  .empty .e-title{font-weight:600;color:var(--text-body);margin-bottom:4px;}
+  /* 提示条：降为中性细条，避免抢占经营数据焦点；语义色仅保留给告警/成功/危险 */
+  .notice{
+    background:transparent;border:1px solid var(--line);border-left:2px solid var(--line-strong);color:var(--muted);
+    border-radius:6px;padding:8px 12px;font-size:11px;line-height:1.55;margin-bottom:16px;
+  }
+  .notice.info{background:var(--surface-2);border-color:var(--line);border-left-color:var(--accent);color:var(--muted);}
+  .notice.ok{background:var(--ok-soft);border-color:var(--ok-border);border-left-color:var(--ok);color:var(--ok-ink);}
+  .notice.danger{background:var(--danger-soft);border-color:var(--danger-border);border-left-color:var(--danger);color:var(--danger-ink);}
+
+  /* 摘要块 */
+  .summary-box{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13px;}
+  .summary-box h4{margin:0 0 8px;font-size:13px;color:var(--text-strong);}
+  .summary-box ul{margin:0;padding-left:18px;}
+  .summary-box li{margin-bottom:5px;}
+  .evidence{font-size:11px;color:var(--muted);margin-top:8px;}
+
+  /* 对话区 */
+  .chat-box{border:1px solid var(--line);border-radius:8px;background:var(--card-subtle);min-height:240px;padding:14px;display:flex;flex-direction:column;gap:10px;}
+  .chat-msg{max-width:85%;padding:9px 12px;border-radius:8px;font-size:13px;white-space:pre-wrap;}
+  .chat-msg.user{align-self:flex-end;background:var(--accent-soft);border:1px solid var(--accent-border);}
+  .chat-msg.sys{align-self:flex-start;background:var(--card);border:1px solid var(--line);}
+  .chat-input{display:flex;gap:8px;margin-top:10px;}
+  .chat-input input{flex:1;border:1px solid var(--line);border-radius:6px;padding:8px 11px;background:var(--card);}
+
+  /* 弹窗 */
+  .modal-mask{
+    display:none;position:fixed;inset:0;background:var(--modal-mask);z-index:20;
+    align-items:center;justify-content:center;
+  }
+  .modal-mask.show{display:flex;}
+  .modal{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;width:560px;max-width:92vw;max-height:85vh;overflow:auto;
+    box-shadow:var(--modal-shadow);padding:20px 22px;
+  }
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .modal-head h3{margin:0;font-size:16px;color:var(--text-strong);}
+  .close-btn{border:0;background:transparent;font-size:20px;color:var(--muted);line-height:1;}
+  .form-row{margin-bottom:12px;}
+  .form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px;}
+  .form-row input,.form-row select,.form-row textarea{
+    width:100%;border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--card);
+  }
+  .modal-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;}
+
+  /* 头像与工作台标识 */
+  .brand{padding:0;}
+  .brand-row{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;}
+  .avatar{
+    width:46px;height:46px;flex:0 0 46px;border-radius:50%;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;
+    border:2px solid rgba(255,255,255,.45);background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+    color:#fff;font-weight:700;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;}
+  .avatar svg{width:28px;height:28px;fill:#fff;}
+  .avatar-lg{width:76px;height:76px;flex-basis:76px;font-size:26px;border-color:var(--line-strong);}
+  .avatar-lg svg{width:44px;height:44px;}
+  .avatar-editor{display:flex;align-items:center;gap:16px;margin-bottom:14px;}
+  .avatar-editor-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+  .avatar-actions-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .swatch-row{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+  .swatch{width:20px;height:20px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line-strong);padding:0;}
+  .swatch.active{box-shadow:0 0 0 2px var(--accent);}
+
+  /* 设置页主题卡片 */
+  .theme-setting-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;}
+  .theme-setting-card{
+    border:1px solid var(--line);border-radius:9px;background:var(--card-subtle);
+    padding:10px;text-align:left;transition:all var(--transition);
+  }
+  .theme-setting-card:hover{border-color:var(--accent);transform:translateY(-1px);}
+  .theme-setting-card:active{transform:translateY(0);}
+  .theme-setting-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);}
+  .theme-setting-preview{
+    height:54px;border-radius:6px;overflow:hidden;display:flex;border:1px solid var(--line);margin-bottom:8px;
+  }
+  .theme-setting-preview .pv-nav{width:26%;display:flex;align-items:flex-end;padding:5px;gap:3px;}
+  .theme-setting-preview .pv-nav i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.6);}
+  .theme-setting-dots{display:flex;gap:4px;margin-top:6px;}
+  .theme-setting-dots i{width:10px;height:4px;border-radius:2px;display:block;}
+  .theme-setting-preview .pv-main{flex:1;padding:6px;display:flex;flex-direction:column;gap:4px;}
+  .theme-setting-preview .pv-main b{display:block;height:6px;border-radius:2px;width:55%;}
+  .theme-setting-preview .pv-main s{display:block;height:14px;border-radius:3px;text-decoration:none;}
+  .theme-setting-name{font-size:13px;font-weight:600;color:var(--text-strong);}
+  .theme-setting-desc{font-size:11px;color:var(--muted);margin-top:2px;}
+
+  /* 多彩同环比图标 / 柱状图 / 趋势图 */
+  .cmp-icon-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;}
+  .cmp-icon-card{
+    border:1px solid var(--line);border-top:3px solid var(--line);border-radius:8px;
+    padding:10px 8px;background:var(--card-subtle);display:flex;flex-direction:column;gap:6px;
+    align-items:center;text-align:center;
+  }
+  .cmp-icon-top{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;}
+  .cmp-icon{
+    width:30px;height:30px;flex:0 0 30px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+    background:var(--c-soft,var(--bar-track));color:var(--c,var(--accent));
+  }
+  .cmp-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .cmp-icon-name{font-size:13px;font-weight:600;line-height:1.35;color:var(--text-strong);}
+  .cmp-icon-val{font-size:14px;color:var(--text-strong);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em;}
+  .cmp-icon-sub{font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums;}
+  .chart-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-top:14px;}
+  .chart-box{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--card-subtle);}
+  .chart-title{font-size:12px;font-weight:600;color:var(--text-body);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;}
+  .bar-chart{height:186px;display:flex;align-items:flex-end;justify-content:space-around;gap:6px;border-bottom:1px solid var(--line-strong);padding:0 4px;}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;}
+  .bar-stem{
+    width:100%;max-width:56px;height:132px;border-radius:8px 8px 2px 2px;
+    border:2px dashed var(--line-strong);
+    background:repeating-linear-gradient(135deg,var(--bar-track) 0,var(--bar-track) 7px,var(--card) 7px,var(--card) 14px);
+    display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;font-weight:600;
+  }
+  .bar-label{font-size:10px;color:var(--muted);text-align:center;line-height:1.25;height:28px;}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;}
+  .legend-item{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);}
+  .legend-dot{width:9px;height:9px;border-radius:3px;background:var(--c,var(--line-strong));display:inline-block;}
+  .trend-svg{width:100%;height:186px;display:block;}
+  /* 模拟数据图表与标签 */
+  .mock-tag{
+    display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:4px;
+    background:var(--bar-track);color:var(--muted);font-size:10px;font-weight:500;border:1px solid var(--line-strong);
+  }
+  /* 中国惯例：涨红跌绿 */
+  .delta{font-size:11px;font-weight:600;white-space:nowrap;}
+  .delta.up{color:var(--danger-strong);}
+  .delta.down{color:var(--ok-strong);}
+  .delta.flat{color:var(--muted);}
+  .bar-chart-real{height:196px;display:flex;align-items:flex-end;justify-content:space-around;gap:4px;border-bottom:1px solid var(--line-strong);padding:0 4px;}
+  .bar-group{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;}
+  .bar-pair{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:154px;width:100%;}
+  .bar-real{
+    width:20px;max-width:24px;min-height:4px;border-radius:4px 4px 2px 2px;position:relative;
+    background:var(--c,var(--accent));display:flex;justify-content:center;
+  }
+  .bar-real.cmp{background:repeating-linear-gradient(135deg,var(--card),var(--card) 5px,var(--bar-track) 5px,var(--bar-track) 10px);border:1px dashed var(--line-strong);}
+  .bar-val{position:absolute;top:-17px;font-size:10px;color:var(--text-body);font-weight:600;white-space:nowrap;}
+  .bar-label2{font-size:10px;color:var(--muted);text-align:center;height:28px;line-height:1.25;}
+  .trend-svg-real{width:100%;height:196px;display:block;}
+  .sentiment-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px;}
+  .sent-kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--card-subtle);border-left:3px solid var(--line-strong);}
+  .sent-kpi.semantic{border-left-color:var(--c);}
+  .sent-kpi .k-label{font-size:11px;color:var(--muted);}
+  .sent-kpi .k-val{font-size:20px;font-weight:700;color:var(--text-strong);margin-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.02em;}
+  .sent-kpi.semantic .k-val{color:var(--c);}
+  .sent-kpi .k-sub{font-size:11px;color:var(--muted);}
+  .sent-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:12px;}
+  .sent-bar-row .s-name{width:130px;flex:0 0 130px;color:var(--text-body);}
+  .sent-bar-track{flex:1;height:10px;background:var(--bar-track);border-radius:999px;overflow:hidden;}
+  .sent-bar-fill{height:100%;border-radius:999px;background:var(--c,var(--accent));}
+  .sent-bar-row .s-val{width:44px;text-align:right;font-weight:600;font-size:12px;color:var(--text-body);font-variant-numeric:tabular-nums;}
+  .setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .toast{
+    position:fixed;right:24px;bottom:24px;background:var(--toast-bg);color:var(--nav-title);padding:10px 16px;
+    border-radius:8px;font-size:13px;z-index:30;display:none;box-shadow:0 8px 24px rgba(0,0,0,.18);
+  }
+  .toast.show{display:block;}
+  .foot-note{font-size:11px;color:var(--faint);margin-top:14px;line-height:1.7;}
+
+  /* 暗色主题：仅柔化语义色（优先级告警态），保持 WCAG AA 对比度 */
+  :root[data-theme="night"] .todo-prio,
+  :root[data-theme="night"] .prio-opt.active{
+    background:color-mix(in srgb, var(--p) 20%, transparent);
+    color:color-mix(in srgb, var(--p) 55%, white);
+  }
+  :root[data-theme="night"] .tl-ico{
+    background:color-mix(in srgb, var(--c) 18%, transparent);
+    box-shadow:none;
+  }
+  :root[data-theme="night"] .metric.primary{background:color-mix(in srgb, var(--accent) 12%, var(--card));}
+  /* ============ 首页入场动效：阶梯入场 + 数字滚动 + 图表生长 ============ */
+  @keyframes wbCardIn{
+    0%{opacity:.08;transform:translateY(16px) scale(.985);filter:blur(3px);}
+    65%{opacity:1;filter:blur(0);}
+    100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+  }
+  @keyframes wbBarGrow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
+  @keyframes wbColGrow{from{clip-path:inset(100% 0 0 0 round 4px 4px 2px 2px);}to{clip-path:inset(0 0 0 0 round 4px 4px 2px 2px);}}
+  @keyframes wbFadeUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes wbDotPop{0%{opacity:0;transform:scale(0);}70%{opacity:1;transform:scale(1.35);}100%{opacity:1;transform:scale(1);}}
+  @keyframes wbIconPop{0%{opacity:0;transform:scale(.6) rotate(-8deg);}70%{opacity:1;transform:scale(1.08) rotate(2deg);}100%{opacity:1;transform:scale(1) rotate(0);}}
+  @keyframes wbSheen{0%{transform:translateX(-140%) skewX(-18deg);opacity:0;}35%{opacity:.7;}100%{transform:translateX(240%) skewX(-18deg);opacity:0;}}
+  @keyframes wbGlowPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 24%,transparent);}100%{box-shadow:0 0 0 14px transparent;}}
+  .wb-enter{animation:wbCardIn .5s cubic-bezier(.2,.9,.25,1) both;}
+  .wb-fill{transform-origin:left center;animation:wbBarGrow .85s cubic-bezier(.22,1,.36,1) both;}
+  .wb-col{animation:wbColGrow .7s cubic-bezier(.22,1,.36,1) both;}
+  .wb-fade{animation:wbFadeUp .5s ease-out both;}
+  .wb-dot{transform-box:fill-box;transform-origin:center;animation:wbDotPop .42s cubic-bezier(.2,1.4,.4,1) both;}
+  .wb-icon{animation:wbIconPop .5s cubic-bezier(.2,1.25,.35,1) both;}
+  .wb-glow{animation:wbGlowPulse 1.15s ease-out .25s 1;}
+  .wb-sheen{position:relative;overflow:hidden;}
+  .wb-sheen::after{
+    content:"";position:absolute;inset:0;width:36%;pointer-events:none;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--accent) 18%,transparent),transparent);
+    animation:wbSheen 1.05s ease-out .35s 1 both;
+  }
+  .wb-draw{transition:stroke-dashoffset 1.15s cubic-bezier(.22,1,.36,1);}
+  .num-anim{font-variant-numeric:tabular-nums;}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 左侧固定菜单栏 FR-01 / FR-02 -->
+  <aside class="sidebar" aria-label="主导航">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="avatar" id="sidebarAvatar" title="在系统设置中上传或编辑头像" onclick="go('settings')" role="button" tabindex="0" onkeydown="if(event.key==='Enter')go('settings')"></div>
+        <div style="min-width:0;">
+          <div class="brand-title" id="sidebarTitle">个人工作台</div>
+          <div class="brand-sub" id="sidebarSub">行李业务版 · 本地桌面端原型</div>
+        </div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <div class="nav-group-title">总览</div>
+      <button class="nav-item active" data-page="home"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>首页总览（默认）</button>
+      <div class="nav-group-title">业务与个人管理</div>
+      <button class="nav-item" data-page="metrics"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="12" y="7" width="3" height="10" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg></span>经营数据</button>
+      <button class="nav-item" data-page="tasks"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5"/><path d="M3 12l1.5 1.5L7 11"/><path d="M3 18l1.5 1.5L7 17"/></svg></span>任务管理</button>
+      <button class="nav-item" data-page="plan"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15l2 2 4-4"/></svg></span>工作计划</button>
+      <button class="nav-item" data-page="record"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 16h6"/></svg></span>日常记录</button>
+      <button class="nav-item" data-page="docs"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg></span>文档资料</button>
+      <button class="nav-item" data-page="tools"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2 2-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21h-2.8v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1-2-2 .1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-2.8h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1 2-2 .1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3h2.8v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 2 2-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21v2.8h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>效率工具</button>
+      <button class="nav-item" data-page="complaints"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6l8-3z"/><path d="M12 8v5M12 16h.01"/></svg></span>投诉分析</button>
+      <div class="nav-group-title">系统</div>
+      <button class="nav-item" data-page="settings"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3M11 7h9M4 17h9M17 17h3"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg></span>系统设置</button>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="local-badge"><span class="dot"></span>仅本机运行 · 127.0.0.1</div>
+      <div>数据不出本机 · 无云端与分享入口</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title" id="pageTitle">首页总览</h1>
+        <span class="page-hint" id="pageHint">每天打开工作台，先看当月指标完成情况</span>
+      </div>
+      <div class="topbar-right">
+        <span class="pill gray" id="todayLabel">2026-12-24</span>
+        <span class="seg" id="dataModeSeg">
+          <button class="active" data-mode="mock" onclick="setDataMode('mock')">模拟数据</button>
+          <button data-mode="empty" onclick="setDataMode('empty')">空态（待接入）</button>
+        </span>
+        <span class="pill gray" id="mockBadge" title="全站唯一数据状态标识">模拟数据</span>
+        <div class="theme-wrap">
+          <button class="theme-trigger" id="themeTrigger" onclick="toggleThemeMenu()" aria-haspopup="true" aria-expanded="false" title="切换颜色主题">
+            <svg id="themeIco" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <span id="themeLabel">经典深蓝</span>
+            <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="theme-popover" id="themePopover" role="menu" aria-label="颜色主题"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ============ 首页总览 FR-03：9 个板块 ============ -->
+      <section class="section active" id="section-home">
+        <div class="notice" id="homeNotice">
+          原型演示 · 当前为模拟数据，指标口径与源文件待业务确认（PRD 14.2）；右上角可切换「空态（待接入）」。
+        </div>
+
+        <!-- 板块 1：经营数据（首屏顶部）FR-07 / FR-08 / FR-09 -->
+        <div class="grid grid-1" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark" style="--c:var(--cat-1)"></span>经营数据 · 当月指标完成情况</h2>
+              <div class="card-actions">
+                <span class="month-switch" aria-label="切换统计月份">
+                  <button type="button" onclick="shiftHomeMonth(-1)" aria-label="上一个月">‹</button>
+                  <input type="month" id="homeMonth" value="2026-12" onchange="setHomeMonth(this.value)" aria-label="统计月份">
+                  <button type="button" onclick="shiftHomeMonth(1)" aria-label="下一个月">›</button>
+                </span>
+                <span class="pill gray">统计周期：<span class="month-period-label">当月</span></span>
+                <button class="btn sm" onclick="openModal('defModal')">口径说明</button>
+                <button class="btn sm" onclick="go('metrics')">进入经营数据</button>
+              </div>
+            </div>
+            <div class="metric-grid metric-grid-5" id="homeMonthlyMetrics"></div>
+
+            <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
+              <div class="card-head">
+                <h3 class="card-title" style="font-size:14px;">昨日同环比 <span class="sub" id="homeCompareTip">基准：同比（上年同期，口径待确认）</span></h3>
+                <div class="card-actions">
+                  <label class="sub" for="homeDate">日期</label>
+                  <input type="date" id="homeDate" value="2026-12-23" onchange="refreshCompare()">
+                  <span class="seg" id="homeSeg">
+                    <button class="active" data-mode="yoy" onclick="setHomeMode('yoy')">同比</button>
+                    <button data-mode="mom" onclick="setHomeMode('mom')">环比</button>
+                  </span>
+                  <span class="seg" id="homeViewSeg">
+                    <button class="active" data-view="chart" onclick="setHomeView('chart')">图表</button>
+                    <button data-view="table" onclick="setHomeView('table')">表格</button>
+                  </span>
+                </div>
+              </div>
+              <div id="homeComparePanel"></div>
+              <div class="table-note">对比基准日期与计算口径待业务确认；分类色仅用于区分指标维度，涨跌红绿遵循中国惯例，基准数据不存在时显示「无对比数据」（EX-06）。</div>
+            </div>
+
+            <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
+              <div class="card-head">
+                <h3 class="card-title" style="font-size:14px;">数据总结与调整建议 <span class="sub">本地规则引擎生成 · 参考草稿</span></h3>
+                <button class="btn sm" onclick="toast('当前无已入库数据，无法生成总结；接入文件后启用')">重新生成</button>
+              </div>
+              <div class="summary-box" id="homeSummary"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 板块 2/3：今日待办清单 / 今日日程安排（参照用户提供的截图样式） -->
+        <div class="home-two-col">
+          <!-- 板块 2：今日待办清单 FR-04 -->
+          <div class="card todo-card">
+            <div class="todo-head">
+              <h2><span class="title-ico" style="--c:var(--cat-2);--c-soft:var(--cat-2)-soft" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5"/><path d="M3 12l1.5 1.5L7 11"/><path d="M3 18l1.5 1.5L7 17"/></svg></span>今日待办清单 <span class="count" id="todoCount"></span></h2>
+              <button class="btn-new-task" onclick="openAddTodo()">新建</button>
+            </div>
+            <div class="todo-mini-bar">
+              <span>日期筛选</span>
+              <input type="date" id="homeTodoDate" onchange="setTodoFilter(this.value)">
+              <button onclick="setTodoFilter(todayISO())">今天</button>
+              <button onclick="clearTodoFilter()">全部</button>
+              <span class="sep">|</span>
+              <span id="todoFilterTip"></span>
+              <span class="sep">|</span>
+              <button onclick="go('tasks')">任务管理 &gt;</button>
+            </div>
+            <ul class="todo-rows" id="homeTodoList"></ul>
+          </div>
+
+          <!-- 板块 3：今日日程安排 FR-04 -->
+          <div class="card sch-card">
+            <div class="sch-head">
+              <h2>今日日程安排</h2>
+              <button class="sch-link" onclick="go('plan')">查看日历 &gt;</button>
+            </div>
+            <ul class="sch-list" id="homeScheduleList"></ul>
+          </div>
+        </div>
+
+        <!-- 板块 9：投诉数据分析（参考截图）+ 板块 7：舆情监控数据 FR-11 -->
+        <div class="home-two-col">
+          <div class="card ca-card">
+            <div class="card-head ca-head">
+              <h2 class="card-title"><span class="mark" style="--c:var(--cat-5)"></span>投诉数据分析</h2>
+              <div class="card-actions">
+                <span class="pill gray" id="caPeriod">数据周期：待接入</span>
+                <button class="btn sm" onclick="go('complaints')">查看详情 &gt;</button>
+              </div>
+            </div>
+            <div id="homeComplaintAnalysis"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark" style="--c:var(--cat-3)"></span>舆情监控数据</h2>
+              <div class="card-actions">
+                <span class="pill gray">数据期次：待接入</span>
+                <button class="btn sm" onclick="go('complaints')">查看明细</button>
+              </div>
+            </div>
+            <div id="homeSentiment"></div>
+          </div>
+        </div>
+
+        <!-- 板块 4/5/6 + 扩展留白（底部四列） -->
+        <div class="grid grid-4">
+          <!-- 板块 4：本周目标 -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title" style="font-size:14px;"><span class="mark" style="--c:var(--cat-4)"></span>本周目标</h2>
+              <button class="btn sm" onclick="go('plan')">管理</button>
+            </div>
+            <div id="homeGoals"></div>
+          </div>
+
+          <!-- 板块 5：工作备忘 -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title" style="font-size:14px;"><span class="mark" style="--c:var(--cat-3)"></span>工作备忘</h2>
+              <button class="btn sm" onclick="go('record')">管理</button>
+            </div>
+            <div class="memo">确认经营数据指定文件夹路径与文件格式（待确认）<div class="memo-meta">示例条目</div></div>
+            <div class="memo">冻结七类指标的计算口径与小数位规则（待确认）<div class="memo-meta">示例条目</div></div>
+          </div>
+
+          <!-- 板块 6：效率工具 FR-05 -->
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title" style="font-size:14px;"><span class="mark" style="--c:var(--cat-6)"></span>效率工具</h2>
+              <button class="btn sm" onclick="go('tools')">全部工具</button>
+            </div>
+            <div class="tool-grid" style="grid-template-columns:1fr;gap:8px;">
+              <button class="tool-card" onclick="openTool('price')">
+                <span class="tool-icon" style="--c:var(--cat-1);--c-soft:var(--cat-1-soft)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.4.6l7.5 7.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0L4 12.4A2 2 0 0 1 3 11V5z"/><circle cx="7.5" cy="7.5" r="1.2"/><path d="M11.5 9.5h3M13 8v5.5M11.5 13.5h3"/></svg>
+                </span>
+                <span class="tool-body"><span class="t-name">价格查询助手</span><span class="t-desc">本地运行 · 知识来源待确认</span></span>
+              </button>
+              <button class="tool-card" onclick="openTool('rule')">
+                <span class="tool-icon" style="--c:var(--cat-4);--c-soft:var(--cat-4-soft)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M7 12h6M7 15.5h4"/><path d="M17.5 11.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <span class="tool-body"><span class="t-name">行李规则 AI 助手</span><span class="t-desc">本地运行 · 知识来源待确认</span></span>
+              </button>
+              <button class="tool-card" onclick="openTool('weight')">
+                <span class="tool-icon" style="--c:var(--cat-6);--c-soft:var(--cat-6-soft)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="8" rx="1.5"/><path d="M8.5 4V2.5h3V4"/><path d="M3 14h18a1.5 1.5 0 0 1 1.5 1.5V20h-21v-4.5A1.5 1.5 0 0 1 3 14z"/><path d="M12 20l2.5-4"/><path d="M19.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <span class="tool-body"><span class="t-name">行李重量 AI 助手</span><span class="t-desc">本地运行 · 知识来源待确认</span></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 板块 8：本周复盘（参考截图样式） -->
+          <div class="card review-card">
+            <div class="review-head"><h2>本周复盘</h2></div>
+            <ul class="review-list">
+              <li><span class="review-ico" style="--c:var(--cat-1)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>目标完成情况</span></li>
+              <li><span class="review-ico" style="--c:var(--cat-2)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>重点工作成果</span></li>
+              <li><span class="review-ico" style="--c:var(--cat-3)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>问题与改进</span></li>
+              <li><span class="review-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span>下周工作规划</span></li>
+            </ul>
+            <button class="btn-review" onclick="openReview()">开始复盘 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <div class="review-note" id="reviewNote">示例板块 · 复盘内容仅保存在本机浏览器</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 经营数据模块 FR-06 ~ FR-09 ============ -->
+      <section class="section" id="section-metrics">
+        <div class="notice info">FR-06：由系统读取用户下载到指定文件夹的经营数据文件（每日一次）。目录路径、文件格式与字段映射待确认；本原型仅展示文件读取记录与指标展示结构。</div>
+        <div class="filter-bar">
+          <label for="mMonth">统计月份</label><input type="date" id="mMonth" value="2026-12-01">
+          <label for="mDate">对比日期</label><input type="date" id="mDate" value="2026-12-23">
+          <label>对比方式</label>
+          <span class="seg" id="metricSeg">
+            <button class="active" data-mode="yoy" onclick="setMetricMode('yoy')">同比</button>
+            <button data-mode="mom" onclick="setMetricMode('mom')">环比</button>
+          </span>
+          <button class="btn primary" onclick="toast('原型未连接本地文件服务，扫描读取功能待实现')">扫描指定文件夹</button>
+          <button class="btn" onclick="toast('原型未连接本地文件服务，手动导入功能待实现')">手动导入文件</button>
+        </div>
+
+        <div class="grid grid-1" style="margin-bottom:16px;">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark" style="--c:var(--cat-1)"></span>当月指标完成情况 <span class="pill gray overall-rate-badge">整体完成率 99.6%</span></h2>
+              <div class="card-actions">
+                <span class="month-switch" aria-label="切换统计月份">
+                  <button type="button" onclick="shiftHomeMonth(-1)" aria-label="上一个月">‹</button>
+                  <input type="month" id="pageMonth" value="2026-12" onchange="setHomeMonth(this.value)" aria-label="统计月份">
+                  <button type="button" onclick="shiftHomeMonth(1)" aria-label="下一个月">›</button>
+                </span>
+                <span class="pill gray">来源文件：待接入</span><button class="btn sm" onclick="openModal('defModal')">口径说明</button>
+              </div>
+            </div>
+            <div class="metric-grid metric-grid-5" id="pageMonthlyMetrics"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark"></span>昨日同环比</h2>
+              <div class="card-actions">
+                <span class="sub" id="metricCompareTip">当前对比：同比（基准日期待确认）</span>
+                <span class="seg" id="metricViewSeg">
+                  <button class="active" data-view="chart" onclick="setMetricView('chart')">图表</button>
+                  <button data-view="table" onclick="setMetricView('table')">表格</button>
+                </span>
+              </div>
+            </div>
+            <div id="metricComparePanel"></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark"></span>文件读取日志</h2>
+              <button class="btn sm" onclick="toast('原型未连接本地文件服务')">刷新状态</button>
+            </div>
+            <div id="fileBatches"></div>
+            <div class="table-note">幂等规则：按文件标识 + 业务日期去重，重复读取提示「已存在，已跳过」；解析失败保留上一次有效数据。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 任务管理 FR-13 ============ -->
+      <section class="section" id="section-tasks">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title"><span class="mark"></span>任务管理</h2>
+            <div class="card-actions"><button class="btn primary" onclick="openAddTodo()">新建</button></div>
+          </div>
+          <div class="notice info">与首页「待办清单」共用同一数据源；勾选状态与日期筛选保存在本机浏览器 localStorage，仅用于原型交互演示。</div>
+          <div class="todo-filter">
+            <label for="taskTodoDate">日期筛选</label>
+            <input type="date" id="taskTodoDate" onchange="setTodoFilter(this.value)">
+            <button class="btn sm" onclick="setTodoFilter(todayISO())">今天</button>
+            <button class="btn sm" onclick="clearTodoFilter()">全部</button>
+            <span class="sub" id="taskFilterTip"></span>
+          </div>
+          <ul class="list" id="taskList"></ul>
+          <div class="empty" id="taskEmpty" style="display:none;"><div class="e-title">暂无待办事项</div><div>点击右上角「新建」添加。</div></div>
+        </div>
+      </section>
+
+      <!-- ============ 工作计划 FR-13 ============ -->
+      <section class="section" id="section-plan">
+        <div class="grid grid-2">
+          <div class="card sch-card">
+            <div class="sch-head">
+              <h2>今日日程安排</h2>
+              <button class="sch-link" onclick="toast('原型暂不支持编辑日程')">+ 新建日程</button>
+            </div>
+            <ul class="sch-list" id="planScheduleList"></ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>本周目标</h2><button class="btn sm" onclick="toast('原型暂不支持编辑目标')">+ 新建目标</button></div>
+            <div class="empty"><div class="e-title">目标结构与进度规则待确认</div><div>本期以与首页打通的最小可用集实现，字段、提醒规则与关联项目待评审。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 日常记录 FR-13 ============ -->
+      <section class="section" id="section-record">
+        <div class="card">
+          <div class="card-head"><h2 class="card-title"><span class="mark"></span>工作备忘 / 日常记录</h2><button class="btn sm" onclick="toast('原型暂不支持编辑备忘')">+ 新建备忘</button></div>
+          <div class="memo">确认经营数据指定文件夹路径与文件格式（待确认）<div class="memo-meta">示例条目</div></div>
+          <div class="memo">冻结七类指标的计算口径与小数位规则（待确认）<div class="memo-meta">示例条目</div></div>
+          <div class="table-note">详细字段、分类与检索能力待确认（FR-13）。</div>
+        </div>
+      </section>
+
+      <!-- ============ 文档资料 FR-13 ============ -->
+      <section class="section" id="section-docs">
+        <div class="card">
+          <div class="card-head"><h2 class="card-title"><span class="mark"></span>文档资料</h2><button class="btn sm" onclick="toast('原型暂不支持上传资料')">+ 添加资料</button></div>
+          <div class="empty"><div class="e-title">暂无文档资料</div><div>本模块仅维护元数据索引，文件本体留在本机指定目录；具体字段与检索能力待确认。</div></div>
+        </div>
+      </section>
+
+      <!-- ============ 效率工具 FR-05 ============ -->
+      <section class="section" id="section-tools">
+        <div class="notice">FR-05 / 10.5：三个助手必须在本机离线/本地部署环境下运行，禁止调用云端 API。当前知识来源与回答边界待确认，本原型不提供任何编造的规则或价格答案。</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>本地效率工具清单</h2></div>
+            <div class="tool-grid" style="grid-template-columns:1fr;gap:10px;">
+              <button class="tool-card" onclick="openTool('price')">
+                <span class="tool-icon" style="--c:var(--cat-1);--c-soft:var(--cat-1-soft)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 1.4.6l7.5 7.5a2 2 0 0 1 0 2.8l-6.5 6.5a2 2 0 0 1-2.8 0L4 12.4A2 2 0 0 1 3 11V5z"/><circle cx="7.5" cy="7.5" r="1.2"/><path d="M11.5 9.5h3M13 8v5.5M11.5 13.5h3"/></svg>
+                </span>
+                <span class="tool-body"><span class="t-name">价格查询助手</span><span class="t-desc">按公式与本地规则表查询 · 来源与版本待确认</span></span>
+              </button>
+              <button class="tool-card" onclick="openTool('rule')">
+                <span class="tool-icon" style="--c:var(--cat-4);--c-soft:var(--cat-4-soft)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M7 12h6M7 15.5h4"/><path d="M17.5 11.2l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5-1.5-.6 1.5-.6z" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <span class="tool-body"><span class="t-name">行李规则 AI 助手</span><span class="t-desc">基于本地结构化规则库检索 · 以官方公布规则为准</span></span>
+              </button>
+              <button class="tool-card" onclick="openTool('weight')">
+                <span class="tool-icon" style="--c:var(--cat-6);--c-soft:var(--cat-6-soft)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="10" height="8" rx="1.5"/><path d="M8.5 4V2.5h3V4"/><path d="M3 14h18a1.5 1.5 0 0 1 1.5 1.5V20h-21v-4.5A1.5 1.5 0 0 1 3 14z"/><path d="M12 20l2.5-4"/><path d="M19.5 3.5l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <span class="tool-body"><span class="t-name">行李重量 AI 助手</span><span class="t-desc">本地重量计算与规则核对 · 来源待确认</span></span>
+              </button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span><span id="toolTitle">助手对话</span></h2><span class="pill gray">本地规则引擎（占位）</span></div>
+            <div class="chat-box" id="chatBox">
+              <div class="chat-msg sys">当前工具的知识来源与生效版本尚未确认。依据 PRD 10.5，无可靠来源时必须明示不确定并降级为人工核对，不编造价格或行李规则。</div>
+            </div>
+            <div class="chat-input">
+              <input type="text" id="chatInput" placeholder="输入问题（原型仅演示输入与降级提示）" onkeydown="if(event.key==='Enter')sendChat()">
+              <button class="btn primary" onclick="sendChat()">发送</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 投诉分析 FR-10 ~ FR-12 ============ -->
+      <section class="section" id="section-complaints">
+        <div class="notice info">FR-10 / FR-12：投诉分析文件每月读取一次。旅客姓名、手机号、身份证号、订单号等个人信息必须先脱敏再展示与送入本地 AI；具体字段、图表与筛选维度待确认。</div>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>舆情监控概览</h2><span class="pill gray" id="compPeriod">数据期次：待接入</span></div>
+            <div id="sentimentOverview"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>投诉分析明细（脱敏）</h2><button class="btn sm" onclick="toast('原型未连接本地文件服务')">扫描指定文件夹</button></div>
+            <div id="complaintDetail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 系统设置 FR-14 ============ -->
+      <section class="section" id="section-settings">
+        <div class="setting-grid">
+          <div class="card" style="grid-column:1/-1;">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark"></span>工作台外观 · 头像与名称</h2>
+              <span class="pill ok">仅存本机浏览器 · 不上传</span>
+            </div>
+            <div class="avatar-editor">
+              <div class="avatar avatar-lg" id="settingAvatar" title="头像预览" role="img" aria-label="工作台头像"></div>
+              <div class="avatar-editor-actions">
+                <div class="avatar-actions-row">
+                  <input type="file" id="avatarFile" accept="image/*" style="display:none" onchange="handleAvatarUpload(event)">
+                  <button class="btn primary" onclick="document.getElementById('avatarFile').click()">上传头像</button>
+                  <button class="btn" onclick="removeAvatar()">恢复默认头像</button>
+                </div>
+                <div class="swatch-row">
+                  <span>默认头像底色：</span>
+                  <button class="swatch" data-color="#3b82f6" title="蓝色" onclick="setAvatarColor('#3b82f6')"></button>
+                  <button class="swatch" data-color="#8b5cf6" title="紫色" onclick="setAvatarColor('#8b5cf6')"></button>
+                  <button class="swatch" data-color="#ec4899" title="粉色" onclick="setAvatarColor('#ec4899')"></button>
+                  <button class="swatch" data-color="#f59e0b" title="橙色" onclick="setAvatarColor('#f59e0b')"></button>
+                  <button class="swatch" data-color="#10b981" title="绿色" onclick="setAvatarColor('#10b981')"></button>
+                </div>
+                <div class="table-note" style="margin-top:0;">支持本地 JPG / PNG / WebP，自动压缩至 256×256 后保存在本机；原始图片不会离开本机（Q7）。</div>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div class="form-row"><label for="setWorkbenchName">工作台名字</label><input type="text" id="setWorkbenchName" maxlength="24" placeholder="个人工作台"></div>
+              <div class="form-row"><label for="setWorkbenchSub">副标题</label><input type="text" id="setWorkbenchSub" maxlength="40" placeholder="行李业务版 · 本地桌面端原型"></div>
+            </div>
+            <button class="btn primary" onclick="saveAppearance()">保存外观设置</button>
+          </div>
+          <div class="card" style="grid-column:1/-1;">
+            <div class="card-head">
+              <h2 class="card-title"><span class="mark"></span>外观主题 · 色彩模式</h2>
+              <span class="pill ok">4 套主题 · 仅存本机浏览器</span>
+            </div>
+            <div class="theme-setting-grid" id="themeSettingGrid"></div>
+            <div class="table-note">切换即时生效并保存在本机；全部主题遵循 WCAG AA 文字对比度（≥4.5:1），无外部字体或资源请求。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>文件目录配置</h2></div>
+            <div class="form-row"><label for="setBizDir">经营数据指定文件夹（每日读取）</label><input type="text" id="setBizDir" placeholder="路径待确认"></div>
+            <div class="form-row"><label for="setCompDir">投诉分析指定文件夹（每月读取）</label><input type="text" id="setCompDir" placeholder="路径待确认"></div>
+            <div class="form-row"><label for="setTrigger">读取触发方式</label><select id="setTrigger"><option value="">待确认</option><option>手动触发</option><option>定时轮询</option></select></div>
+            <button class="btn primary" onclick="toast('原型仅演示界面，保存前需校验目录可访问性（FR-14）')">保存配置</button>
+            <div class="table-note">路径变更必须校验可访问性；无效路径禁止保存并给出原因（EX-01）。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>指标口径与工具清单</h2><button class="btn sm" onclick="openModal('defModal')">查看口径说明</button></div>
+            <ul class="list">
+              <li class="list-item"><div class="item-text">总体行李人均、线上/线下行李人均</div><span class="pill warn">口径待确认</span></li>
+              <li class="list-item"><div class="item-text">托运率、含优选飞行李人均利润、优选飞占比</div><span class="pill warn">口径待确认</span></li>
+              <li class="list-item"><div class="item-text">购买率 / 升级手提行李购买率 / 同环比基准</div><span class="pill warn">口径待确认</span></li>
+              <li class="list-item"><div class="item-text">效率工具清单（价格 / 规则 / 重量）</div><span class="pill gray">可配置</span></li>
+            </ul>
+            <div class="table-note">口径说明支持查看与版本留痕；未定义口径的指标不计算、显示「数据缺失」（C-05）。</div>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>本机安全边界</h2></div>
+            <ul class="list">
+              <li class="list-item"><div class="item-text">服务仅监听 127.0.0.1，禁止绑定外网网卡</div><span class="pill ok">硬约束</span></li>
+              <li class="list-item"><div class="item-text">禁止任何云端上传、外发请求与分享入口</div><span class="pill ok">硬约束</span></li>
+              <li class="list-item"><div class="item-text">本地 AI 断网可用，出站请求默认阻断</div><span class="pill ok">硬约束</span></li>
+              <li class="list-item"><div class="item-text">投诉明细个人信息脱敏后展示</div><span class="pill ok">硬约束</span></li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h2 class="card-title"><span class="mark"></span>原型范围说明</h2></div>
+            <div class="notice" style="margin-bottom:0;">依据 PRD v1.1 `[Q7]`：本期为单人本机桌面端，不含手机端、云端同步、分享链接、账号体系及与外部系统直连。本 HTML 为静态原型，不发起任何网络请求。</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="foot-note">
+        个人工作台（行李业务版）· 基于《个人工作台-产品需求文档-v1.0.md》（内容版本 v1.1）与《个人工作台-系统架构文档-v1.0.md》生成的基础原型。
+        所有未确认口径均显式标注为「待确认」或「数据缺失」，不代表真实经营数据。
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- 口径说明弹窗 -->
+<div class="modal-mask" id="defModal" role="dialog" aria-modal="true" aria-labelledby="defModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="defModalTitle">指标口径说明</h3><button class="close-btn" onclick="closeModal('defModal')" aria-label="关闭">×</button></div>
+    <div class="notice">以下口径均来自 PRD 第三章与第十章，标记「待确认」的分子分母、时间窗口与基准尚未冻结；依据架构约束 C-05，未定义口径的指标不计算、不推算。</div>
+    <table>
+      <thead><tr><th>指标</th><th>指标含义</th><th>口径状态</th></tr></thead>
+      <tbody>
+        <tr><td>总体行李人均</td><td>行李相关收入的人均指标</td><td class="missing-cell">计算口径待确认</td></tr>
+        <tr><td>线上 / 线下行李人均</td><td>按购买渠道拆分的人均指标</td><td class="missing-cell">渠道划分与分母待确认</td></tr>
+        <tr><td>托运率</td><td>发生托运行为的旅客（或订单）占比</td><td class="missing-cell">分子分母待确认</td></tr>
+        <tr><td>含优选飞行李人均利润</td><td>含「优选飞」产品的行李人均利润</td><td class="missing-cell">毛利/净利与分摊规则待确认</td></tr>
+        <tr><td>优选飞占比</td><td>优选飞在相关基数中的占比</td><td class="missing-cell">基数待确认</td></tr>
+        <tr><td>购买率 / 升级手提行李购买率</td><td>对应产品的购买转化比例</td><td class="missing-cell">分子分母与时间窗口待确认</td></tr>
+        <tr><td>同比 / 环比</td><td>与上年同期 / 上一周期对比</td><td class="missing-cell">对比基准与日期范围待确认</td></tr>
+      </tbody>
+    </table>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('defModal')">关闭</button></div>
+  </div>
+</div>
+
+<!-- 新建待办弹窗 -->
+<div class="modal-mask" id="todoModal" role="dialog" aria-modal="true" aria-labelledby="todoModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="todoModalTitle">新建待办</h3><button class="close-btn" onclick="closeModal('todoModal')" aria-label="关闭">×</button></div>
+    <div class="form-row"><label for="todoInput">事项内容</label><input type="text" id="todoInput" placeholder="例如：整理项目周报并提交（示例）"></div>
+    <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div><label for="todoDate">日期</label><input type="date" id="todoDate"></div>
+      <div><label for="todoTime">时间（可选）</label><input type="time" id="todoTime"></div>
+    </div>
+    <div class="form-row"><label for="todoTag">标签（可选，按标签自动配色）</label>
+      <select id="todoTag">
+        <option value="工作">工作</option>
+        <option value="沟通">沟通</option>
+        <option value="计划">计划</option>
+        <option value="会议">会议</option>
+        <option value="资料">资料</option>
+        <option value="复盘">复盘</option>
+        <option value="经营数据">经营数据</option>
+        <option value="舆情">舆情</option>
+        <option value="">无标签</option>
+      </select>
+    </div>
+    <div class="form-row"><label>优先级（用于任务管理筛选，不显示在首页清单）</label>
+      <div class="prio-picker" id="prioPicker">
+        <button type="button" class="prio-opt" data-prio="high" onclick="selectPrio('high')" style="--p:var(--danger-strong);--p-soft:var(--danger-soft);">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg>高
+        </button>
+        <button type="button" class="prio-opt" data-prio="mid" onclick="selectPrio('mid')" style="--p:var(--warn);--p-soft:var(--warn-soft);">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>中
+        </button>
+        <button type="button" class="prio-opt" data-prio="low" onclick="selectPrio('low')" style="--p:var(--ok);--p-soft:var(--ok-soft);">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>低
+        </button>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('todoModal')">取消</button><button class="btn primary" onclick="saveTodo()">保存</button></div>
+  </div>
+</div>
+
+<!-- 本周复盘弹窗 -->
+<div class="modal-mask" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="reviewModalTitle">本周复盘</h3><button class="close-btn" onclick="closeModal('reviewModal')" aria-label="关闭">×</button></div>
+    <div class="form-row"><label for="reviewGoal">目标完成情况</label><textarea id="reviewGoal" rows="2" placeholder="本周指标与目标达成情况（示例）"></textarea></div>
+    <div class="form-row"><label for="reviewWin">重点工作成果</label><textarea id="reviewWin" rows="2" placeholder="本周完成的关键事项与成果（示例）"></textarea></div>
+    <div class="form-row"><label for="reviewIssue">问题与改进</label><textarea id="reviewIssue" rows="2" placeholder="发现的问题与后续改进动作（示例）"></textarea></div>
+    <div class="form-row"><label for="reviewNext">下周工作规划</label><textarea id="reviewNext" rows="2" placeholder="下周重点安排与跟进事项（示例）"></textarea></div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal('reviewModal')">取消</button><button class="btn primary" onclick="saveReview()">保存复盘</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 本原型为纯本地静态文件：不发起任何网络请求，不引用外部 CDN。 */
+
+/* ==================== 多主题系统（4 套主题，本机持久化） ==================== */
+var THEMES = {
+  classic: { name:"经典深蓝", desc:"明亮清爽 · 默认风格", swatches:["#17345c","#2563a8","#0e6e67","#b25209"],
+    ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>' },
+  night:   { name:"暮夜暗色", desc:"夜间护眼 · 低眩光", swatches:["#080d16","#60a5fa","#34d399","#fbbf24"],
+    ico:'<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/>' },
+  forest:  { name:"墨绿松石", desc:"沉静专注 · 清新绿调", swatches:["#103a35","#0f766e","#b25209","#7c4dbd"],
+    ico:'<path d="M20 4c-9 0-15 4-15 11 0 2.5 1.5 4.5 4 4.5 7 0 11-6 11-15z"/><path d="M5 20c2-4 5-7 10-10"/>' },
+  amber:   { name:"暖阳琥珀", desc:"温暖柔和 · 暖色办公", swatches:["#4a2d1b","#ab550b","#1d7a5f","#2563a8"],
+    ico:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>' }
+};
+var THEME_ORDER = ["classic","night","forest","amber"];
+var currentTheme = "classic";
+function applyTheme(key, silent){
+  if (!THEMES[key]) key = "classic";
+  currentTheme = key;
+  document.documentElement.setAttribute("data-theme", key);
+  try { localStorage.setItem("workbench_prototype_theme", key); } catch(e) {}
+  syncThemeUI();
+  if (!silent) toast("已切换至「" + THEMES[key].name + "」主题（仅保存在本机）");
+}
+function syncThemeUI(){
+  var t = THEMES[currentTheme];
+  document.getElementById("themeLabel").textContent = t.name;
+  document.getElementById("themeIco").innerHTML = t.ico;
+  var menu = document.getElementById("themePopover");
+  menu.innerHTML = '<div class="theme-pop-title">颜色主题 · 本地保存</div>' + THEME_ORDER.map(function(k){
+    var o = THEMES[k];
+    return '<button type="button" class="theme-opt' + (k === currentTheme ? " active" : "") + '" data-theme-opt="' + k + '" onclick="applyTheme(\'' + k + '\')" role="menuitem">' +
+      '<span class="theme-swatches">' + o.swatches.map(function(c){ return '<i style="background:' + c + ';"></i>'; }).join("") + '</span>' +
+      '<span class="theme-opt-body"><span class="theme-opt-name">' + o.name + '</span><span class="theme-opt-desc">' + o.desc + '</span></span>' +
+      '<span class="theme-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>';
+  }).join("");
+  var grid = document.getElementById("themeSettingGrid");
+  if (grid) grid.innerHTML = THEME_ORDER.map(function(k){
+    var o = THEMES[k];
+    return '<button type="button" class="theme-setting-card' + (k === currentTheme ? " active" : "") + '" onclick="applyTheme(\'' + k + '\')">' +
+      '<span class="theme-setting-preview" style="background:' + o.swatches[1] + ';">' +
+        '<span class="pv-nav" style="background:' + o.swatches[0] + ';"><i></i><i></i><i></i></span>' +
+        '<span class="pv-main"><b style="background:' + o.swatches[2] + ';"></b><s style="background:' + o.swatches[1] + ';border:1px solid ' + o.swatches[2] + '44;"></s></span>' +
+      '</span>' +
+      '<div class="theme-setting-name">' + o.name + '</div><div class="theme-setting-desc">' + o.desc + '</div>' +
+      '<div class="theme-setting-dots">' + o.swatches.slice(1).map(function(c){ return '<i style="background:' + c + '"></i>'; }).join('') + '</div></button>';
+  }).join("");
+}
+function toggleThemeMenu(){
+  var pop = document.getElementById("themePopover");
+  var open = pop.classList.toggle("show");
+  document.getElementById("themeTrigger").setAttribute("aria-expanded", open ? "true" : "false");
+}
+document.addEventListener("click", function(e){
+  var pop = document.getElementById("themePopover");
+  if (pop && !e.target.closest(".theme-wrap")){
+    pop.classList.remove("show");
+    document.getElementById("themeTrigger").setAttribute("aria-expanded", "false");
+  }
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape"){
+    var pop = document.getElementById("themePopover");
+    if (pop){ pop.classList.remove("show"); document.getElementById("themeTrigger").setAttribute("aria-expanded", "false"); }
+  }
+});
+(function initTheme(){
+  var saved = "classic";
+  try { saved = localStorage.getItem("workbench_prototype_theme") || "classic"; } catch(e) {}
+  var hash = (typeof location !== "undefined" && location.hash || "").replace("#", "");
+  if (THEMES[hash]) saved = hash;
+  applyTheme(saved, true);
+})();
+var PAGE_META = {
+  home:       ["首页总览", "每天打开工作台，先看当月指标完成情况"],
+  metrics:    ["经营数据", "读取每日文件，查看当月指标、昨日同环比与本地总结建议"],
+  tasks:      ["任务管理", "待办事项的查看、勾选与新建"],
+  plan:       ["工作计划", "今日日程安排与本周目标"],
+  record:     ["日常记录", "工作备忘与日常记录"],
+  docs:       ["文档资料", "本机文档资料索引"],
+  tools:      ["效率工具", "价格查询、行李规则、行李重量三个本地助手"],
+  complaints: ["投诉分析", "月度投诉明细与舆情监控，个人信息脱敏展示"],
+  settings:   ["系统设置", "目录配置、口径说明、工具清单与本机安全边界"]
+};
+
+var COMPARE_METRICS = [
+  "总体行李人均", "总体购买率", "线上购买率", "线下购买率",
+  "升级手提购买率", "行李托运率", "优选飞占比"
+];
+
+var homeMode = "yoy";
+var metricMode = "yoy";
+
+function go(page){
+  document.querySelectorAll(".nav-item").forEach(function(b){
+    b.classList.toggle("active", b.dataset.page === page);
+  });
+  document.querySelectorAll(".section").forEach(function(s){
+    s.classList.toggle("active", s.id === "section-" + page);
+  });
+  var meta = PAGE_META[page] || ["", ""];
+  document.getElementById("pageTitle").textContent = meta[0];
+  document.getElementById("pageHint").textContent = meta[1];
+  window.scrollTo(0, 0);
+  if (page === "home") playHomeEntrance();
+}
+
+document.getElementById("nav").addEventListener("click", function(e){
+  var btn = e.target.closest(".nav-item");
+  if (btn) go(btn.dataset.page);
+});
+
+document.getElementById("todayLabel").textContent = todayISO();
+
+/* ============ 模拟演示数据（非真实经营/投诉数据，口径待业务确认） ============ */
+var MOCK = {
+  month: "2026-12",
+  date: "2026-12-23",
+  yoyBaseDate: "2025-12-23",
+  momBaseDate: "2026-12-22",
+  monthly: [
+    { name:"总体行李人均", val:"38.6", unit:"元", target:"40.0", rate:96.5, yoy:36.3, color:"var(--cat-1)" },
+    { name:"线上行李人均", val:"41.2", unit:"元", target:"42.0", rate:98.1, yoy:39.4, color:"var(--cat-2)" },
+    { name:"线下行李人均", val:"29.4", unit:"元", target:"30.0", rate:98.0, yoy:28.1, color:"var(--cat-4)" },
+    { name:"行李托运率", val:"34.8", unit:"%", target:"35.0", rate:99.4, yoy:33.1, color:"var(--cat-6)" },
+    { name:"含优选飞人均", val:"12.7", unit:"元", target:"12.0", rate:105.8, yoy:11.9, color:"var(--cat-3)" }
+  ],
+  compare: [
+    { name:"总体行李人均", short:"总体行李人均", unit:"元", cur:38.6, yoy:36.3, mom:37.9 },
+    { name:"总体购买率", short:"总体购买率", unit:"%", cur:21.9, yoy:20.4, mom:22.3 },
+    { name:"线上行李购买率", short:"线上购买率", unit:"%", cur:22.4, yoy:20.8, mom:22.1 },
+    { name:"线下行李购买率", short:"线下购买率", unit:"%", cur:9.6, yoy:9.1, mom:9.8 },
+    { name:"升级手提购买率", short:"升级手提购买率", unit:"%", cur:6.8, yoy:5.9, mom:6.5 },
+    { name:"托运率", short:"托运率", unit:"%", cur:34.8, yoy:33.1, mom:35.2 },
+    { name:"优选飞占比", short:"优选飞占比", unit:"%", cur:18.5, yoy:16.2, mom:18.0 }
+  ],
+  periods: ["12-17", "12-18", "12-19", "12-20", "12-21", "12-22", "12-23"],
+  trends: [
+    [11.5, 11.8, 12.0, 12.2, 12.1, 12.5, 12.7],
+    [16.0, 16.4, 16.8, 17.2, 17.5, 18.0, 18.5],
+    [20.5, 20.8, 21.1, 21.5, 21.3, 22.3, 21.9]
+  ],
+  sentiment: {
+    period: "2026-11（模拟）",
+    total: 128,
+    momDelta: "-9.2%",
+    yoyDelta: "+5.3%",
+    handleRate: "86.7%",
+    risk: "中",
+    categories: [
+      { name:"登机口行李卡控", val:46, color:"var(--cat-5)" },
+      { name:"行李破损 / 延误", val:32, color:"var(--cat-3)" },
+      { name:"收费标准咨询", val:29, color:"var(--cat-1)" },
+      { name:"其他", val:21, color:"var(--cat-2)" }
+    ],
+    records: [
+      { date:"11-26", cat:"登机口行李卡控", risk:"中", text:"旅客张*反映登机口托运流程与线上展示规则存在理解差异（模拟脱敏示例）", status:"已跟进" },
+      { date:"11-19", cat:"行李破损 / 延误", risk:"低", text:"旅客李*反馈托运行李外包装磨损，已按流程受理（模拟脱敏示例）", status:"已结案" },
+      { date:"11-08", cat:"收费标准咨询", risk:"低", text:"旅客王*咨询超额手提行李计费标准，已引导官方口径（模拟脱敏示例）", status:"已答复" }
+    ]
+  },
+  batches: [
+    { date:"2026-12-23 08:12", name:"经营数据_20261223.xlsx", type:"经营数据", status:"已就绪", color:"var(--ok)" },
+    { date:"2026-12-22 08:09", name:"经营数据_20261222.xlsx", type:"经营数据", status:"已就绪", color:"var(--ok)" },
+    { date:"2026-12-21 08:15", name:"经营数据_20261221.xlsx", type:"经营数据", status:"解析失败", color:"var(--danger)", err:"缺少字段：升级手提购买率" },
+    { date:"2026-12-01 09:30", name:"投诉分析_202611.xlsx", type:"投诉分析", status:"已就绪", color:"var(--ok)" }
+  ],
+  goals: [
+    { name:"每日经营数据核对", val:"5/5", pct:100, color:"var(--cat-1)" },
+    { name:"月度舆情风险跟进", val:"3/4", pct:75, color:"var(--cat-4)" }
+  ]
+};
+
+/* 分类色板：7 张同环比卡一卡一色，随主题联动；涨跌仍由语义色独立表达 */
+var COMPARE_STYLE = [
+  { color:"var(--cat-1)", soft:"var(--cat-1-soft)", short:"总体行李人均", icon:'<svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M9 11v5M15 11v5"/></svg>' },
+  { color:"var(--cat-2)", soft:"var(--cat-2-soft)", short:"总体购买率", icon:'<svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2l2.4-8H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>' },
+  { color:"var(--cat-3)", soft:"var(--cat-3-soft)", short:"线上购买率", icon:'<svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>' },
+  { color:"var(--cat-4)", soft:"var(--cat-4-soft)", short:"线下购买率", icon:'<svg viewBox="0 0 24 24"><path d="M3 10h18l-1.5-5H4.5L3 10z"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></svg>' },
+  { color:"var(--cat-5)", soft:"var(--cat-5-soft)", short:"升级手提购买率", icon:'<svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 20h14"/></svg>' },
+  { color:"var(--cat-6)", soft:"var(--cat-6-soft)", short:"行李托运率", icon:'<svg viewBox="0 0 24 24"><path d="M4 9h16v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V9z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/><path d="M12 13v4"/></svg>' },
+  { color:"var(--cat-7)", soft:"var(--cat-7-soft)", short:"优选飞占比", icon:'<svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.2l6-.8L12 3z"/></svg>' }
+];
+
+var TREND_SERIES = [
+  { name:"人均利润趋势", color:"var(--cat-1)", values:MOCK.trends[0] },
+  { name:"优选飞占比趋势", color:"var(--cat-4)", values:MOCK.trends[1] },
+  { name:"总体购买率", color:"var(--cat-3)", values:MOCK.trends[2] }
+];
+
+var dataMode = "mock";
+var homeView = "chart";
+var metricView = "chart";
+
+function fmt(v, unit){ return v.toFixed(1) + (unit === "%" ? "%" : " " + unit); }
+function deltaHtml(cur, base){
+  var pct = (cur - base) / base * 100;
+  var cls = pct > 0.05 ? "up" : (pct < -0.05 ? "down" : "flat");
+  var sign = pct > 0.05 ? "▲ +" : (pct < -0.05 ? "▼ " : "— ");
+  return '<span class="delta ' + cls + '">' + sign + pct.toFixed(1) + "%</span>";
+}
+function baselineDate(mode){ return mode === "yoy" ? MOCK.yoyBaseDate : MOCK.momBaseDate; }
+function compareModeTip(mode){
+  return mode === "yoy"
+    ? "同比（" + MOCK.yoyBaseDate + " · 模拟基准）"
+    : "环比（" + MOCK.momBaseDate + " · 模拟基准）";
+}
+
+function renderCompareChart(mode){
+  var isMock = dataMode === "mock";
+  var icons = COMPARE_METRICS.map(function(name, i){
+    var s = COMPARE_STYLE[i], d = MOCK.compare[i];
+    var base = mode === "yoy" ? d.yoy : d.mom;
+    return '<div class="cmp-icon-card" style="--c:' + s.color + ';--c-soft:' + s.soft + '">' +
+      '<div class="cmp-icon-top"><span class="cmp-icon">' + s.icon + '</span><span class="cmp-icon-name">' + name + '</span></div>' +
+      (isMock
+        ? '<div class="cmp-icon-val">' + fmt(d.cur, d.unit) + '</div>' +
+          '<div class="cmp-icon-sub">对比 ' + fmt(base, d.unit) + ' · ' + deltaHtml(d.cur, base) + '</div>'
+        : '<div class="cmp-icon-val" style="font-size:12px;font-weight:500;color:var(--warn-ink);">数据缺失</div><div class="cmp-icon-sub">无对比数据 · 未接入</div>') +
+      '</div>';
+  }).join("");
+
+  var barLegend = '<span class="legend-item" style="--c:var(--accent);"><span class="legend-dot"></span>当期值</span>' +
+    '<span class="legend-item" style="--c:var(--line-strong);"><span class="legend-dot"></span>' + (mode === "yoy" ? "同比基准" : "环比基准") + '</span>';
+  var trendLegend = TREND_SERIES.map(function(s){
+    return '<span class="legend-item" style="--c:' + s.color + ';"><span class="legend-dot"></span>' + s.name + '</span>';
+  }).join("");
+  var baseLabel = mode === "yoy" ? "同比基准" : "环比基准";
+
+  var bars, trend, barTitle, trendTitle;
+  if (isMock){
+    bars = MOCK.compare.map(function(d, i){
+      var s = COMPARE_STYLE[i];
+      var base = mode === "yoy" ? d.yoy : d.mom;
+      var scale = Math.max(d.cur, base) * 1.25;
+      var h1 = Math.max(6, Math.round(d.cur / scale * 138));
+      var h2 = Math.max(6, Math.round(base / scale * 138));
+      return '<div class="bar-group"><div class="bar-pair">' +
+        '<div class="bar-real" style="height:' + h1 + 'px;--c:' + s.color + ';"><span class="bar-val">' + d.cur + '</span></div>' +
+        '<div class="bar-real cmp" style="height:' + h2 + 'px;"><span class="bar-val">' + base + '</span></div>' +
+        '</div><div class="bar-label2">' + s.short + '</div></div>';
+    }).join("");
+    barTitle = '<span>柱状对比 · 当期与' + baseLabel + '</span><span class="sub" style="font-weight:400;">实心=当期，斜纹=基准 · 模拟</span>';
+
+    var grid = [40, 80, 120, 160].map(function(y){
+      return '<line x1="42" y1="' + y + '" x2="600" y2="' + y + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>';
+    }).join("");
+    var lines = TREND_SERIES.map(function(s){
+      var arr = s.values, c = s.color;
+      var min = Math.min.apply(null, arr), max = Math.max.apply(null, arr);
+      var span = max - min || 1;
+      var pts = arr.map(function(v, j){
+        var x = 52 + j * 88;
+        var y = Math.round(160 - (v - min) / span * 124);
+        return x + "," + y;
+      });
+      var dots = pts.map(function(p){
+        return '<circle cx="' + p.split(",")[0] + '" cy="' + p.split(",")[1] + '" r="3.2" fill="' + c + '"/>';
+      }).join("");
+      return '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + c + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>' + dots;
+    }).join("");
+    var xLabels = MOCK.periods.map(function(p, j){
+      return '<text x="' + (52 + j * 88) + '" y="184" text-anchor="middle" font-size="10" fill="var(--faint)">' + p + '</text>';
+    }).join("");
+    trend = '<svg class="trend-svg-real" viewBox="0 0 620 196" role="img" aria-label="近一周多指标模拟趋势图">' +
+      '<line x1="42" y1="168" x2="600" y2="168" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+      '<line x1="42" y1="20" x2="42" y2="168" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+      grid + lines + xLabels +
+      '<text x="8" y="26" font-size="10" fill="var(--faint)">归一化</text></svg>';
+    trendTitle = '<span>近一周趋势 · 人均利润 / 优选飞占比 / 总体购买率</span><span class="sub" style="font-weight:400;">各指标按自身区间归一化 · 模拟</span>';
+  } else {
+    bars = COMPARE_STYLE.map(function(s){
+      return '<div class="bar-col"><div class="bar-stem">待接入</div>' +
+        '<div class="bar-label">' + s.short + '</div></div>';
+    }).join("");
+    barTitle = '<span>柱状对比 · 昨日值与对比值</span><span class="sub" style="font-weight:400;">彩色占位，非真实数值</span>';
+    var grid2 = [40, 80, 120, 160].map(function(y){
+      return '<line x1="42" y1="' + y + '" x2="600" y2="' + y + '" stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"/>';
+    }).join("");
+    var axisDots = TREND_SERIES.map(function(s, i){
+      var x = 140 + i * 170;
+      return '<circle cx="' + x + '" cy="168" r="4" fill="' + s.color + '"/>' +
+        '<text x="' + x + '" y="182" text-anchor="middle" font-size="10" fill="var(--faint)">' + s.name + '</text>';
+    }).join("");
+    trend = '<svg class="trend-svg" viewBox="0 0 620 196" role="img" aria-label="趋势图占位，数据待接入">' +
+      '<line x1="42" y1="168" x2="600" y2="168" stroke="var(--line-strong)" stroke-width="1.5"/>' +
+      '<line x1="42" y1="20" x2="42" y2="168" stroke="var(--line-strong)" stroke-width="1.5"/>' + grid2 + axisDots +
+      '<rect x="150" y="70" width="320" height="56" rx="8" fill="var(--card)" stroke="var(--line)"/>' +
+      '<text x="310" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="var(--muted)">趋势数据待接入</text>' +
+      '<text x="310" y="114" text-anchor="middle" font-size="11" fill="var(--faint)">口径与源文件确认后按日期绘制真实走势</text>' +
+      '</svg>';
+    trendTitle = '<span>近一周趋势 · 人均利润 / 优选飞占比 / 总体购买率</span><span class="sub" style="font-weight:400;">空态占位</span>';
+  }
+
+  return '<div class="cmp-icon-grid">' + icons + '</div>' +
+    '<div class="chart-layout">' +
+      '<div class="chart-box"><div class="chart-title">' + barTitle + '</div>' +
+        '<div class="' + (isMock ? 'bar-chart-real' : 'bar-chart') + '">' + bars + '</div><div class="chart-legend">' + barLegend + '</div></div>' +
+      '<div class="chart-box"><div class="chart-title">' + trendTitle + '</div>' +
+        trend + '<div class="chart-legend">' + trendLegend + '</div></div>' +
+    '</div>';
+}
+
+function renderCompareTable(mode){
+  var isMock = dataMode === "mock";
+  return '<div style="overflow-x:auto;"><table><thead><tr>' +
+    '<th>指标</th><th class="num">昨日值</th><th class="num">' + (mode === "yoy" ? "同比基准值" : "环比基准值") + '</th><th class="num">变化幅度</th><th>数据状态</th>' +
+    '</tr></thead><tbody>' +
+    COMPARE_METRICS.map(function(name, i){
+      var d = MOCK.compare[i];
+      var base = mode === "yoy" ? d.yoy : d.mom;
+      return "<tr><td>" + name + "</td>" +
+        (isMock
+          ? '<td class="num" style="font-weight:700;color:var(--text-strong);">' + fmt(d.cur, d.unit) + '</td>' +
+            '<td class="num">' + fmt(base, d.unit) + '</td>' +
+            '<td class="num">' + deltaHtml(d.cur, base) + '</td>' +
+            '<td><span class="pill gray">模拟</span></td>'
+          : '<td class="num missing-cell">数据缺失</td><td class="num missing-cell">无对比数据</td>' +
+            '<td class="num missing-cell">—</td><td><span class="pill warn">未接入</span></td>') +
+        '</tr>';
+    }).join("") + '</tbody></table></div>';
+}
+
+function renderComparePanel(panelId, mode, view){
+  document.getElementById(panelId).innerHTML = view === "chart" ? renderCompareChart(mode) : renderCompareTable(mode);
+}
+
+function setHomeMode(mode){
+  homeMode = mode;
+  document.querySelectorAll("#homeSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.mode === mode); });
+  document.getElementById("homeCompareTip").textContent = "基准：" + compareModeTip(mode);
+  renderComparePanel("homeComparePanel", mode, homeView);
+  scheduleHomeMotion();
+}
+function setMetricMode(mode){
+  metricMode = mode;
+  document.querySelectorAll("#metricSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.mode === mode); });
+  document.getElementById("metricCompareTip").textContent = "当前对比：" + compareModeTip(mode);
+  renderComparePanel("metricComparePanel", mode, metricView);
+}
+function setHomeView(view){
+  homeView = view;
+  document.querySelectorAll("#homeViewSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.view === view); });
+  renderComparePanel("homeComparePanel", homeMode, homeView);
+  scheduleHomeMotion();
+}
+function setMetricView(view){
+  metricView = view;
+  document.querySelectorAll("#metricViewSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.view === view); });
+  renderComparePanel("metricComparePanel", metricMode, metricView);
+}
+function refreshCompare(){
+  setHomeMode(homeMode);
+  toast("日期已切换为 " + document.getElementById("homeDate").value + "（模拟数据按演示期次展示）");
+}
+
+/* ============ 各板块模拟数据渲染 ============ */
+var homeMonthValue = MOCK.month;
+function monthFactor(month, i){
+  var y = parseInt(month.slice(0, 4), 10), mo = parseInt(month.slice(5, 7), 10);
+  var seed = ((y * 12 + mo + i * 7) % 9) - 4;
+  return 1 + seed * 0.012;
+}
+function lastYearMonth(month){
+  return (parseInt(month.slice(0, 4), 10) - 1) + month.slice(4);
+}
+function getMonthlyData(){
+  if (homeMonthValue === MOCK.month) return MOCK.monthly.map(function(m){ return Object.assign({}, m); });
+  return MOCK.monthly.map(function(m, i){
+    var f = monthFactor(homeMonthValue, i), fy = monthFactor(lastYearMonth(homeMonthValue), i);
+    var val = +(parseFloat(m.val) * f).toFixed(1);
+    var target = +(parseFloat(m.target) * f).toFixed(1);
+    var yoy = +(m.yoy * fy).toFixed(1);
+    return { name:m.name, val:String(val), unit:m.unit, target:String(target),
+             rate:+(val / target * 100).toFixed(1), yoy:yoy, color:m.color };
+  });
+}
+function setHomeMonth(value){
+  if (!/^\d{4}-\d{2}$/.test(value)) return;
+  homeMonthValue = value;
+  ["homeMonth", "pageMonth"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = value;
+  });
+  document.querySelectorAll(".month-period-label").forEach(function(el){
+    el.textContent = value === MOCK.month ? "当月" : value;
+  });
+  renderMonthlyMetrics();
+  scheduleHomeMotion();
+  toast("统计月份已切换为 " + value + "（模拟数据，口径待接入）");
+}
+function shiftHomeMonth(delta){
+  var y = parseInt(homeMonthValue.slice(0, 4), 10), mo = parseInt(homeMonthValue.slice(5, 7), 10) - 1 + delta;
+  var d = new Date(y, mo, 1);
+  var next = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  setHomeMonth(next);
+}
+function renderMonthlyMetrics(){
+  var list = getMonthlyData();
+  var html = list.map(function(m, i){
+    var diff = +(parseFloat(m.val) - m.yoy).toFixed(1);
+    var yoyText = "同比 " + m.yoy.toFixed(1) + " · 差 " + (diff >= 0 ? "+" : "") + diff.toFixed(1);
+    return '<div class="metric' + (i === 0 ? ' primary' : '') + '">' +
+      '<div class="metric-name">' + m.name + '</div>' +
+      (dataMode === "mock"
+        ? '<div class="metric-val">' + m.val + '<span style="font-size:11px;font-weight:400;color:var(--muted);"> ' + m.unit + '</span>' +
+            '<span class="metric-yoy" title="上年同月模拟基准与差值，口径待确认">' + yoyText + '</span></div>' +
+          '<div class="metric-target">当月目标 <strong>' + m.target + ' ' + m.unit + '</strong></div>' +
+          '<div class="metric-rate"><span>完成率</span><span class="metric-bar"><span style="width:' + Math.min(m.rate, 100) + '%;background:' + m.color + ';"></span></span><span class="r-num">' + m.rate.toFixed(1) + '%</span></div>'
+        : '<div class="metric-val missing">数据缺失</div>' +
+          '<div class="metric-target">当月目标 <strong>数据缺失</strong></div>' +
+          '<div class="metric-rate"><span>完成率</span><span class="metric-bar"><span style="width:0%;"></span></span><span class="missing-cell">数据缺失</span></div>') +
+      '</div>';
+  }).join("");
+  document.getElementById("homeMonthlyMetrics").innerHTML = html;
+  document.getElementById("pageMonthlyMetrics").innerHTML = html;
+  var avg = list.reduce(function(a, m){ return a + m.rate; }, 0) / list.length;
+  document.querySelectorAll(".overall-rate-badge").forEach(function(b){
+    b.textContent = dataMode === "mock" ? "整体完成率 " + avg.toFixed(1) + "%" : "完成率：数据缺失";
+    b.className = "pill " + (dataMode === "mock" ? "gray" : "warn") + " overall-rate-badge";
+  });
+}
+
+function renderSummary(){
+  var el = document.getElementById("homeSummary");
+  if (dataMode === "empty"){
+    el.innerHTML = '<h4>当前无可引用的已入库指标数据</h4><ul>' +
+      '<li>当月达成概况：<span class="missing-cell">数据缺失</span></li>' +
+      '<li>昨日波动点：<span class="missing-cell">数据缺失</span></li>' +
+      '<li>可考虑的调整方向：<span class="missing-cell">数据缺失</span></li></ul>' +
+      '<div class="evidence">依据说明：本区块仅基于已入库的真实快照生成，缺失指标显式标注且不补零；涉及经营调整的定性结论须人工确认（Ask first）。</div>';
+    return;
+  }
+  el.innerHTML = '<h4>模拟数据总结与建议草稿 <span class="sub">参考草稿 · 需人工确认</span></h4><ul>' +
+    '<li><strong>当月达成概况：</strong>截至 2026-12-23，总体行李人均 38.6 元（同比 +6.3%），含优选飞人均 12.7 元，优选飞占比 18.5%（同比 +14.2%）。</li>' +
+    '<li><strong>昨日波动点：</strong>升级手提购买率 6.8%，同比 +15.3%，为涨幅最高项；购买率 21.9%，环比 -1.8%；托运率 34.8%，环比 -1.1%。</li>' +
+    '<li><strong>可考虑的调整方向：</strong>线上购买率 22.4% 与线下 9.6% 存在差距，可核对线下入口展示；登机口行李卡控类舆情 46 条，建议复核规则展示一致性。</li>' +
+    '</ul><div class="evidence">依据（模拟批次 MOCK-20261223）：总体行李人均 / 购买率 / 升级手提购买率 / 托运率 / 优选飞占比，日期 2026-12-23，对比基准 2025-12-23 与 2026-12-22；口径待确认，定性结论须人工确认（Ask first）。</div>';
+}
+
+function renderSentiment(){
+  var el = document.getElementById("homeSentiment");
+  var overview = document.getElementById("sentimentOverview");
+  var detail = document.getElementById("complaintDetail");
+  document.getElementById("compPeriod").textContent = dataMode === "mock" ? "数据期次：" + MOCK.sentiment.period : "数据期次：待接入";
+  if (dataMode === "empty"){
+    el.innerHTML = '<div class="empty"><div class="e-title">暂无已入库的投诉分析文件</div>' +
+      '<div>PRD 约定投诉分析文件每月读取一次；舆情监控字段与口径待确认。</div>' +
+      '<div style="margin-top:10px;"><button class="btn sm" onclick="go(\'complaints\')">前往投诉分析模块</button></div></div>' +
+      '<div style="margin-top:12px;font-size:12px;color:var(--muted);line-height:1.7;">' +
+      '<div>字段范围待确认：舆情量 / 分类 / 趋势 / 风险等级</div>' +
+      '<div>合规要求：旅客个人信息先脱敏后展示，原始字段不进入本地 AI。</div></div>';
+    overview.innerHTML = '<div class="empty"><div class="e-title">暂无已入库的月度投诉分析文件</div><div>舆情量、分类、趋势、风险等级等字段范围待确认。</div></div>';
+    detail.innerHTML = '<div class="empty"><div class="e-title">暂无明细记录</div><div>入库前经过脱敏管线，原始 PII 字段不进入展示库与 AI 上下文（EX-09）。</div></div>';
+    return;
+  }
+  var s = MOCK.sentiment;
+  var maxCat = Math.max.apply(null, s.categories.map(function(c){ return c.val; }));
+  var catBars = s.categories.map(function(c, i){
+    return '<div class="sent-bar-row"><span class="s-name">' + c.name + '</span>' +
+      '<span class="sent-bar-track"><span class="sent-bar-fill" style="width:' + Math.round(c.val / maxCat * 100) + '%;display:block;background:' + c.color + ';"></span></span>' +
+      '<span class="s-val">' + c.val + '</span></div>';
+  }).join("");
+  var block = '<div class="sentiment-kpis">' +
+      '<div class="sent-kpi"><div class="k-label">本月舆情量</div><div class="k-val">' + s.total + '</div><div class="k-sub">环比 ' + s.momDelta + '</div></div>' +
+      '<div class="sent-kpi"><div class="k-label">处置率</div><div class="k-val">' + s.handleRate + '</div><div class="k-sub">模拟口径</div></div>' +
+      '<div class="sent-kpi semantic" style="--c:var(--warn);"><div class="k-label">风险等级</div><div class="k-val">' + s.risk + '</div><div class="k-sub">待口径确认</div></div>' +
+    '</div>' +
+    '<div style="font-size:12px;font-weight:600;color:var(--text-body);margin-bottom:8px;">舆情分类分布（条）</div>' + catBars +
+    '<div style="margin-top:12px;font-size:11px;color:var(--muted);">合规要求：旅客个人信息先脱敏后展示，原始字段不进入本地 AI。</div>';
+  el.innerHTML = block;
+  overview.innerHTML = block;
+
+  detail.innerHTML = '<div class="table-note" style="margin-bottom:8px;">模拟脱敏示例 · 仅展示脱敏后字段</div>' +
+    '<div style="overflow-x:auto;"><table><thead><tr><th>日期</th><th>分类</th><th>风险</th><th>脱敏摘要</th><th>状态</th></tr></thead><tbody>' +
+    s.records.map(function(r){
+      return '<tr><td>' + r.date + '</td><td>' + r.cat + '</td><td>' + r.risk + '</td><td>' + r.text + '</td>' +
+        '<td><span class="pill ' + (r.status === "已跟进" ? "warn" : "ok") + '">' + r.status + '</span></td></tr>';
+    }).join("") + '</tbody></table></div>' +
+    '<div class="table-note">入库前经过脱敏管线，原始 PII 字段不进入展示库与 AI 上下文（EX-09）。</div>';
+}
+
+/* 投诉数据分析（首页舆情监控左侧，参考截图） */
+function renderComplaintAnalysis(){
+  var el = document.getElementById("homeComplaintAnalysis");
+  var period = document.getElementById("caPeriod");
+  if (dataMode === "empty"){
+    period.textContent = "数据周期：待接入";
+    el.innerHTML = '<div class="empty"><div class="e-title">暂无已入库的投诉分析文件</div>' +
+      '<div>PRD 约定投诉分析文件每月读取一次；投诉量、处理率与分类口径待确认。</div></div>' +
+      '<div class="ca-note">合规要求：旅客个人信息先脱敏后展示，原始字段不进入本地 AI。</div>';
+    return;
+  }
+  var s = MOCK.sentiment;
+  period.textContent = "数据周期：" + s.period;
+  var max = Math.max.apply(null, s.categories.map(function(c){ return c.val; }));
+  var bars = s.categories.map(function(c, i){
+    return '<div class="ca-bar-row"><span class="s-name">' + c.name + '</span>' +
+      '<span class="ca-bar-track"><span class="ca-bar-fill" style="width:' + Math.round(c.val / max * 100) + '%;display:block;background:' + c.color + ';"></span></span>' +
+      '<span class="s-val">' + c.val + '</span></div>';
+  }).join("");
+  el.innerHTML = '<div class="ca-kpis">' +
+      '<div class="ca-kpi"><div class="k-label">本月投诉量</div><div class="k-val">' + s.total + '</div><div class="k-sub">同比 ' + s.yoyDelta + ' · 环比 ' + s.momDelta + '</div></div>' +
+      '<div class="ca-kpi"><div class="k-label">处理率</div><div class="k-val">' + s.handleRate + '</div><div class="k-sub">模拟口径</div></div>' +
+      '<div class="ca-kpi semantic" style="--c:var(--warn);"><div class="k-label">风险等级</div><div class="k-val">' + s.risk + '</div><div class="k-sub">需持续关注</div></div>' +
+    '</div>' +
+    '<div class="ca-subtitle">投诉分类分布（条）</div>' + bars +
+    '<div class="ca-note">含重复投诉；同比/环比为模拟基准，分类与口径待实际源文件确认，非真实经营数据。</div>';
+}
+function renderGoals(){
+  var el = document.getElementById("homeGoals");
+  if (dataMode === "empty"){
+    el.innerHTML = '<div class="progress-row"><div class="progress-top"><span>每日经营数据核对 <span class="item-tag">示例</span></span><span>待确认进度</span></div><div class="bar"><span style="width:0%"></span></div></div>' +
+      '<div class="progress-row"><div class="progress-top"><span>月度舆情风险跟进 <span class="item-tag">示例</span></span><span>待确认进度</span></div><div class="bar"><span style="width:0%"></span></div></div>' +
+      '<div class="table-note">目标字段与进度计算规则待确认，当前仅展示结构占位。</div>';
+    return;
+  }
+  el.innerHTML = MOCK.goals.map(function(g, i){
+    return '<div class="progress-row"><div class="progress-top"><span>' + g.name + '</span><span style="color:var(--text-body);font-weight:600;">' + g.val + ' · ' + g.pct + '%</span></div>' +
+      '<div class="bar"><span style="width:' + g.pct + '%;background:' + g.color + ';"></span></div></div>';
+  }).join("") + '<div class="table-note">目标字段与进度计算规则待确认，以上进度为模拟演示。</div>';
+}
+
+function renderBatches(){
+  var el = document.getElementById("fileBatches");
+  if (dataMode === "empty"){
+    el.innerHTML = '<div class="empty"><div class="e-title">暂无读取批次记录</div><div>读取后将在此展示：文件名、读取时间、解析状态、失败原因（状态机见 PRD 9.3）。</div></div>';
+    return;
+  }
+  el.innerHTML = '<div style="overflow-x:auto;"><table><thead><tr><th>读取时间</th><th>文件名</th><th>类型</th><th>状态</th></tr></thead><tbody>' +
+    MOCK.batches.map(function(b){
+      return '<tr><td style="font-size:12px;">' + b.date + '</td><td>' + b.name + '</td><td>' + b.type + '</td>' +
+        '<td><span class="pill ' + (b.status === "已就绪" ? "ok" : "danger") + '">' + b.status + '</span>' +
+        (b.err ? '<div style="font-size:11px;color:var(--danger);margin-top:3px;">' + b.err + '</div>' : '') + '</td></tr>';
+    }).join("") + '</tbody></table></div>';
+}
+
+function renderAll(){
+  renderMonthlyMetrics();
+  renderSummary();
+  renderSentiment();
+  renderComplaintAnalysis();
+  renderGoals();
+  renderBatches();
+  setHomeMode(homeMode);
+  setMetricMode(metricMode);
+  scheduleHomeMotion();
+}
+
+function setDataMode(mode){
+  dataMode = mode;
+  document.querySelectorAll("#dataModeSeg button").forEach(function(b){ b.classList.toggle("active", b.dataset.mode === mode); });
+  var badge = document.getElementById("mockBadge");
+  badge.textContent = mode === "mock" ? "模拟数据" : "空态 · 口径待确认";
+  badge.className = mode === "mock" ? "pill gray" : "pill warn";
+  document.getElementById("homeNotice").textContent = mode === "mock"
+    ? "原型演示 · 当前为模拟数据，指标口径与源文件待业务确认（PRD 14.2）；右上角可切换「空态（待接入）」。"
+    : "原型空态 · 指标口径与源文件尚未确认，所有经营与舆情数值显示「数据缺失」，不填 0、不推算（PRD 7.3 / C-05）。";
+  renderAll();
+}
+setDataMode("mock");
+
+/* 头像与工作台名字：全部保存在本机浏览器 localStorage */
+var DEFAULT_AVATAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>';
+function loadAppearance(){
+  try { return JSON.parse(localStorage.getItem("workbench_prototype_appearance") || "{}"); }
+  catch(e) { return {}; }
+}
+function saveAppearanceData(data){
+  try { localStorage.setItem("workbench_prototype_appearance", JSON.stringify(data)); }
+  catch(e) { toast("本机存储空间不足，请更换更小的头像图片"); }
+}
+function renderAppearance(){
+  var conf = loadAppearance();
+  var name = conf.name || "个人工作台";
+  var sub = conf.sub || "行李业务版 · 本地桌面端原型";
+  document.getElementById("sidebarTitle").textContent = name;
+  document.getElementById("sidebarSub").textContent = sub;
+  document.title = name + " · 基础原型";
+  ["sidebarAvatar", "settingAvatar"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.style.background = conf.avatarColor || "linear-gradient(135deg,#3b82f6,#8b5cf6)";
+    el.innerHTML = conf.avatarData ? '<img src="' + conf.avatarData + '" alt="工作台头像">' : DEFAULT_AVATAR_SVG;
+  });
+  document.getElementById("setWorkbenchName").value = name;
+  document.getElementById("setWorkbenchSub").value = sub;
+  document.querySelectorAll(".swatch").forEach(function(b){
+    b.classList.toggle("active", (conf.avatarColor || "#3b82f6") === b.dataset.color);
+  });
+}
+function setAvatarColor(color){
+  var conf = loadAppearance();
+  conf.avatarColor = color;
+  saveAppearanceData(conf);
+  renderAppearance();
+}
+function removeAvatar(){
+  var conf = loadAppearance();
+  delete conf.avatarData;
+  saveAppearanceData(conf);
+  renderAppearance();
+  toast("已恢复默认头像");
+}
+function handleAvatarUpload(event){
+  var file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!/^image\//.test(file.type)) { toast("请选择 JPG / PNG / WebP 图片文件"); return; }
+  if (file.size > 5 * 1024 * 1024) { toast("图片超过 5MB，请选择更小的文件"); return; }
+  var reader = new FileReader();
+  reader.onload = function(ev){
+    var img = new Image();
+    img.onload = function(){
+      var canvas = document.createElement("canvas");
+      canvas.width = 256; canvas.height = 256;
+      var ctx = canvas.getContext("2d");
+      var side = Math.min(img.width, img.height);
+      ctx.drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256);
+      var conf = loadAppearance();
+      conf.avatarData = canvas.toDataURL("image/jpeg", 0.85);
+      saveAppearanceData(conf);
+      renderAppearance();
+      toast("头像已上传并保存在本机浏览器");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+  event.target.value = "";
+}
+function saveAppearance(){
+  var name = document.getElementById("setWorkbenchName").value.trim();
+  var sub = document.getElementById("setWorkbenchSub").value.trim();
+  if (!name) { toast("工作台名字不能为空"); return; }
+  var conf = loadAppearance();
+  conf.name = name;
+  conf.sub = sub;
+  saveAppearanceData(conf);
+  renderAppearance();
+  toast("外观设置已保存到本机");
+}
+renderAppearance();
+
+/* 待办数据：示例占位，勾选状态仅保存在本机浏览器 */
+function todayISO(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function shiftDate(days){
+  var d = new Date(); d.setDate(d.getDate() + days);
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function shortDate(s){ return s ? s.slice(5) : ""; }
+var PRIORITIES = {
+  high: { label:"高", color:"var(--danger-strong)", soft:"var(--danger-soft)", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 9v5"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg>' },
+  mid:  { label:"中", color:"var(--warn)", soft:"var(--warn-soft)", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
+  low:  { label:"低", color:"var(--ok)", soft:"var(--ok-soft)", icon:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M5 20h14"/></svg>' }
+};
+var PRIO_ORDER = ["high", "mid", "low"];
+var TAG_PALETTE = {
+  "工作":     { c:"var(--cat-1)", soft:"var(--cat-1-soft)" },
+  "沟通":     { c:"var(--cat-2)", soft:"var(--cat-2-soft)" },
+  "计划":     { c:"var(--cat-3)", soft:"var(--cat-3-soft)" },
+  "会议":     { c:"var(--cat-4)", soft:"var(--cat-4-soft)" },
+  "资料":     { c:"var(--cat-6)", soft:"var(--cat-6-soft)" },
+  "复盘":     { c:"var(--cat-7)", soft:"var(--cat-7-soft)" },
+  "经营数据": { c:"var(--cat-1)", soft:"var(--cat-1-soft)" },
+  "舆情":     { c:"var(--cat-5)", soft:"var(--cat-5-soft)" }
+};
+var TODO_ICONS = {
+  "工作":     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>',
+  "沟通":     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+  "计划":     '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M8 14h3M8 17h6"/></svg>',
+  "会议":     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 3V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg>',
+  "资料":     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>',
+  "复盘":     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>',
+  "经营数据": '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  "舆情":     '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.5 5.5a9 9 0 0 0 0 13M18.5 5.5a9 9 0 0 1 0 13"/></svg>'
+};
+var DEFAULT_TODO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3 6l1.5 1.5L7 5"/><path d="M3 12l1.5 1.5L7 11"/><path d="M3 18l1.5 1.5L7 17"/></svg>';
+var DEFAULT_TODOS = [
+  { id: 1, text: "整理项目周报并提交（示例）", tag: "工作", time: "10:00", date: todayISO(), priority: "high", done: true, doneColor: "navy" },
+  { id: 2, text: "回复重要邮件（示例）", tag: "沟通", time: "11:00", date: todayISO(), priority: "mid", done: true, doneColor: "green" },
+  { id: 3, text: "完善下周工作计划（示例）", tag: "计划", time: "14:00", date: todayISO(), priority: "mid", done: false },
+  { id: 4, text: "准备会议材料（示例）", tag: "会议", time: "15:30", date: todayISO(), priority: "high", done: false },
+  { id: 5, text: "整理文档并归档（示例）", tag: "资料", time: "16:30", date: todayISO(), priority: "low", done: false },
+  { id: 6, text: "复盘今日工作并记录（示例）", tag: "复盘", time: "20:00", date: todayISO(), priority: "low", done: false }
+];
+var DEFAULT_SCHEDULE = [
+  { time: "09:00 - 10:00", text: "团队晨会（线上）", dot: "var(--cat-3)", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19v-1a5 5 0 0 1 10 0v1"/><path d="M17 11a3 3 0 1 0 0-6"/><path d="M16 14.5a4.5 4.5 0 0 1 5 4.5v0"/></svg>' },
+  { time: "10:00 - 11:00", text: "项目进度汇报", dot: "var(--cat-2)", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>' },
+  { time: "14:00 - 15:30", text: "需求讨论会议", dot: "var(--cat-4)", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 3V6a1 1 0 0 1 1-1z"/><path d="M8 10h8M8 13h5"/></svg>' },
+  { time: "16:00 - 17:00", text: "文档整理与归档", dot: "var(--cat-6)", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>' },
+  { time: "19:30 - 20:30", text: "学习提升（AI工具）", dot: "var(--cat-7)", icon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2V5z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7V5z"/></svg>' }
+];
+var todoFilter = "";
+var selectedPrio = "mid";
+function loadTodos(){
+  try {
+    var raw = localStorage.getItem("workbench_prototype_todos");
+    var list = raw ? JSON.parse(raw) : DEFAULT_TODOS.map(function(t){ return Object.assign({}, t); });
+    list.forEach(function(t){
+      if (!t.date) t.date = todayISO();
+      if (!PRIORITIES[t.priority]) t.priority = "mid";
+    });
+    return list;
+  } catch(e) { return DEFAULT_TODOS.map(function(t){ return Object.assign({}, t); }); }
+}
+function saveTodos(list){
+  try { localStorage.setItem("workbench_prototype_todos", JSON.stringify(list)); } catch(e) {}
+  renderTodos();
+}
+function setTodoFilter(date){
+  todoFilter = date || "";
+  ["homeTodoDate", "taskTodoDate"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = todoFilter;
+  });
+  renderTodos();
+}
+function clearTodoFilter(){ setTodoFilter(""); }
+function renderTodos(){
+  var all = loadTodos();
+  var list = todoFilter ? all.filter(function(t){ return t.date === todoFilter; }) : all;
+  document.getElementById("todoCount").textContent = "(" + list.length + ")";
+  var tip = todoFilter ? "当前筛选：" + todoFilter : "显示全部日期（示例条目）";
+  document.getElementById("todoFilterTip").textContent = tip;
+  document.getElementById("taskFilterTip").textContent = tip;
+  function item(t){
+    var ico = TODO_ICONS[t.tag] || DEFAULT_TODO_ICON;
+    var pal = TAG_PALETTE[t.tag] || { c:"var(--muted)", soft:"var(--bar-track)" };
+    var tint = ' style="--c:' + pal.c + ';--c-soft:' + pal.soft + '"';
+    var colorCls = t.done && t.doneColor === "green" ? " green" : "";
+    return '<li class="todo-row">' +
+      '<button type="button" class="td-check' + (t.done ? " checked" + colorCls : "") + '" data-id="' + t.id + '" aria-label="标记完成" aria-pressed="' + (t.done ? "true" : "false") + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' +
+      '</button>' +
+      '<span class="td-ico" aria-hidden="true"' + tint + '>' + ico + '</span>' +
+      '<span class="td-text ' + (t.done ? "done" : "") + '">' + escapeHtml(t.text) + '</span>' +
+      (t.tag ? '<span class="td-tag"' + tint + '>' + escapeHtml(t.tag) + '</span>' : "") +
+      '<span class="td-time">' + escapeHtml(t.time || "") + '</span></li>';
+  }
+  document.getElementById("homeTodoList").innerHTML = list.length ? list.map(item).join("") : emptyTodoHtml();
+  document.getElementById("taskList").innerHTML = list.length ? list.map(item).join("") : "";
+  document.getElementById("taskEmpty").style.display = list.length ? "none" : "block";
+}
+function emptyTodoHtml(){
+  return '<li class="todo-row" style="border-bottom:0;"><div class="empty" style="width:100%;padding:14px;"><div class="e-title">' +
+    (todoFilter ? "该日期暂无待办事项" : "暂无待办事项") + '</div><div>' +
+    (todoFilter ? "可切换日期或点击「全部」查看所有待办。" : "点击「新建」添加。") + '</div></div></li>';
+}
+function renderSchedule(){
+  var html = DEFAULT_SCHEDULE.map(function(s){
+    return '<li class="sch-row"><span class="sch-dot" style="--c:' + s.dot + '"></span>' +
+      '<span class="sch-time">' + s.time + '</span>' +
+      '<span class="sch-ico" aria-hidden="true">' + s.icon + '</span>' +
+      '<span class="sch-text">' + escapeHtml(s.text) + '</span></li>';
+  }).join("");
+  ["homeScheduleList", "planScheduleList"].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  });
+}
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+document.addEventListener("click", function(e){
+  if (e.target.closest && e.target.closest('.td-check[data-id]')){
+    var el = e.target.closest('.td-check[data-id]');
+    var list = loadTodos();
+    var id = Number(el.dataset.id);
+    list.forEach(function(t){
+      if (t.id === id){
+        t.done = !t.done;
+        t.doneColor = t.done ? "navy" : "";
+      }
+    });
+    saveTodos(list);
+  }
+});
+function selectPrio(p){
+  selectedPrio = PRIORITIES[p] ? p : "mid";
+  document.querySelectorAll("#prioPicker .prio-opt").forEach(function(b){
+    b.classList.toggle("active", b.dataset.prio === selectedPrio);
+  });
+}
+function openAddTodo(){
+  document.getElementById("todoInput").value = "";
+  document.getElementById("todoDate").value = todoFilter || todayISO();
+  document.getElementById("todoTime").value = "";
+  document.getElementById("todoTag").value = "工作";
+  selectPrio("mid");
+  openModal("todoModal");
+}
+function saveTodo(){
+  var text = document.getElementById("todoInput").value.trim();
+  if (!text){ toast("请输入事项内容"); return; }
+  var date = document.getElementById("todoDate").value || todayISO();
+  var list = loadTodos();
+  list.push({ id: Date.now(), text: text, tag: document.getElementById("todoTag").value, time: document.getElementById("todoTime").value, date: date, priority: selectedPrio, done: false, doneColor: "" });
+  saveTodos(list);
+  setTodoFilter(date);
+  closeModal("todoModal");
+  toast("已新增待办并筛选至 " + date + "（仅保存在本机浏览器）");
+}
+renderTodos();
+renderSchedule();
+
+/* 本周复盘（本机浏览器暂存） */
+var REVIEW_FIELDS = ["reviewGoal", "reviewWin", "reviewIssue", "reviewNext"];
+function loadReview(){
+  try { return JSON.parse(localStorage.getItem("workbench_prototype_review") || "{}") || {}; }
+  catch(e) { return {}; }
+}
+function renderReviewNote(){
+  var note = document.getElementById("reviewNote");
+  var btn = document.querySelector(".btn-review");
+  var data = loadReview();
+  var saved = REVIEW_FIELDS.some(function(id){ return data[id]; });
+  if (note) note.textContent = saved ? "本周复盘已保存（示例 · 仅保存在本机浏览器）" : "示例板块 · 复盘内容仅保存在本机浏览器";
+  if (btn) btn.firstChild.textContent = saved ? "继续复盘 " : "开始复盘 ";
+}
+function openReview(){
+  var data = loadReview();
+  REVIEW_FIELDS.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = data[id] || "";
+  });
+  openModal("reviewModal");
+}
+function saveReview(){
+  var data = {};
+  REVIEW_FIELDS.forEach(function(id){ data[id] = (document.getElementById(id).value || "").trim(); });
+  try { localStorage.setItem("workbench_prototype_review", JSON.stringify(data)); } catch(e) {}
+  renderReviewNote();
+  closeModal("reviewModal");
+  toast("已保存本周复盘（仅保存在本机浏览器）");
+}
+renderReviewNote();
+
+/* 弹窗与提示 */
+function openModal(id){ document.getElementById(id).classList.add("show"); }
+function closeModal(id){ document.getElementById(id).classList.remove("show"); }
+document.querySelectorAll(".modal-mask").forEach(function(m){
+  m.addEventListener("click", function(e){ if (e.target === m) m.classList.remove("show"); });
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape") document.querySelectorAll(".modal-mask.show").forEach(function(m){ m.classList.remove("show"); }); });
+var toastTimer;
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ el.classList.remove("show"); }, 3200);
+}
+
+/* 效率工具入口与降级演示 */
+var TOOL_NAMES = { price:"价格查询助手", rule:"行李规则 AI 助手", weight:"行李重量 AI 助手" };
+var currentTool = "rule";
+function openTool(code){
+  currentTool = code;
+  document.getElementById("toolTitle").textContent = TOOL_NAMES[code];
+  var box = document.getElementById("chatBox");
+  box.innerHTML = '<div class="chat-msg sys">当前为「' + TOOL_NAMES[code] + '」。知识来源、回答边界与版本尚未确认；依据 PRD 10.5 与 EX-07，无可靠来源时不生成价格或规则结论，请人工核对官方公布口径。</div>';
+  go("tools");
+  document.getElementById("chatInput").focus();
+}
+function sendChat(){
+  var input = document.getElementById("chatInput");
+  var q = input.value.trim();
+  if (!q) return;
+  var box = document.getElementById("chatBox");
+  var u = document.createElement("div"); u.className = "chat-msg user"; u.textContent = q;
+  var s = document.createElement("div"); s.className = "chat-msg sys";
+  s.textContent = "【本地降级提示】本原型未接入本地知识库与规则表，无法核验「" + q + "」的依据。依据 PRD 9.4（Never do），不编造规则或价格；请补充本地知识来源后再回答，并以官方公布规则为准。";
+  box.appendChild(u); box.appendChild(s);
+  input.value = "";
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ============ 首页入场动效引擎：数字滚动 + 图表生长 + 折线描边 ============ */
+var wbAnimToken = 0, wbMotionRaf = 0, wbFinishTimer = 0, wbLiveNodes = [];
+function wbReduced(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches); }
+function wbClearAnim(keepEnter){
+  wbAnimToken++;
+  wbLiveNodes.forEach(function(item){
+    try { item.node.nodeValue = item.orig; } catch(e){}
+  });
+  wbLiveNodes = [];
+  var sel = "#section-home .wb-fill,#section-home .wb-col,#section-home .wb-fade," +
+            "#section-home .wb-dot,#section-home .wb-icon,#section-home .wb-glow,#section-home .wb-sheen";
+  if (!keepEnter) sel += ",#section-home .wb-enter";
+  document.querySelectorAll(sel).forEach(function(el){
+    if (!keepEnter) el.classList.remove("wb-enter");
+    el.classList.remove("wb-fill","wb-col","wb-fade","wb-dot","wb-icon","wb-glow","wb-sheen");
+    if (!el.classList.contains("wb-enter")) el.style.animationDelay = "";
+  });
+  document.querySelectorAll("#section-home .wb-draw").forEach(function(el){
+    el.classList.remove("wb-draw");
+    el.style.strokeDasharray = ""; el.style.strokeDashoffset = ""; el.style.transitionDelay = "";
+  });
+}
+function wbPaintNum(node, orig, e){
+  var dec = 0;
+  (orig.match(/-?\d+(?:\.\d+)?/g) || []).forEach(function(v){
+    var p = v.indexOf(".");
+    if (p >= 0) dec = Math.max(dec, v.length - p - 1);
+  });
+  node.nodeValue = orig.replace(/-?\d+(?:\.\d+)?/g, function(v){
+    var s = (parseFloat(v) * e).toFixed(dec);
+    while (s.length < v.length) s = "0" + s;
+    return s;
+  });
+}
+function wbCountNode(node, dur, delay, token){
+  if (!node) return;
+  var orig = node.nodeValue || "";
+  if (!/\d/.test(orig) || /缺失|待接入|待确认/.test(orig)) return;
+  if (node.parentElement) node.parentElement.classList.add("num-anim");
+  wbLiveNodes.push({ node:node, orig:orig });
+  function run(){
+    if (token !== wbAnimToken) return;
+    wbPaintNum(node, orig, 0);
+    var start = performance.now();
+    function frame(now){
+      if (token !== wbAnimToken) return;
+      var t = Math.min(1, Math.max(0, (now - start) / dur));
+      var e = 1 - Math.pow(1 - t, 4);
+      wbPaintNum(node, orig, e);
+      if (t < 1) requestAnimationFrame(frame);
+      else node.nodeValue = orig;
+    }
+    requestAnimationFrame(frame);
+  }
+  if (delay > 0) setTimeout(run, delay);
+  else run();
+}
+function playHomeDataMotion(opts){
+  if (wbReduced()) return;
+  opts = opts || {};
+  wbClearAnim(!!opts.keepEnter);
+  var token = wbAnimToken;
+  var root = document.getElementById("section-home");
+  if (!root || !root.classList.contains("active")) return;
+  var base = opts.entrance ? 180 : 0;
+
+  /* 1. 月度指标：主数字 / 完成率 / 同比小字 / 进度条 */
+  root.querySelectorAll("#homeMonthlyMetrics .metric").forEach(function(card, i){
+    var d = base + 180 + i * 70;
+    var val = card.querySelector(".metric-val");
+    if (val) wbCountNode(val.firstChild, 950, d, token);
+    wbCountNode(card.querySelector(".r-num"), 950, d + 60, token);
+    var yoy = card.querySelector(".metric-yoy");
+    if (yoy){ yoy.classList.add("wb-fade"); yoy.style.animationDelay = (d + 260) + "ms"; }
+    var fill = card.querySelector(".metric-bar span");
+    if (fill){ fill.classList.add("wb-fill"); fill.style.animationDelay = (d + 80) + "ms"; }
+    if (i === 0){
+      card.classList.add("wb-glow");
+      if (opts.entrance) card.classList.add("wb-sheen");
+    }
+  });
+  root.querySelectorAll(".overall-rate-badge").forEach(function(b){
+    wbCountNode(b.firstChild, 900, base + 260, token);
+  });
+
+  /* 2. 昨日同环比 7 卡：当期值 / 基准对比 / 图标弹入 */
+  root.querySelectorAll("#homeComparePanel .cmp-icon-card").forEach(function(card, i){
+    var d = base + 300 + i * 65;
+    wbCountNode(card.querySelector(".cmp-icon-val"), 850, d, token);
+    var sub = card.querySelector(".cmp-icon-sub");
+    if (sub) wbCountNode(sub.firstChild, 850, d + 50, token);
+    var ico = card.querySelector(".cmp-icon");
+    if (ico){ ico.classList.add("wb-icon"); ico.style.animationDelay = d + "ms"; }
+    if (opts.entrance){ card.classList.add("wb-fade"); card.style.animationDelay = (d - 80) + "ms"; }
+  });
+
+  /* 3. 柱状对比：自底生长 + 柱顶数字滚动 */
+  root.querySelectorAll("#homeComparePanel .bar-group").forEach(function(g, i){
+    var d = base + 380 + i * 65;
+    g.querySelectorAll(".bar-real").forEach(function(bar, j){
+      bar.classList.add("wb-col");
+      bar.style.animationDelay = (d + j * 80) + "ms";
+      wbCountNode(bar.querySelector(".bar-val"), 650, d + 150 + j * 80, token);
+    });
+    var lbl = g.querySelector(".bar-label2");
+    if (lbl && opts.entrance){ lbl.classList.add("wb-fade"); lbl.style.animationDelay = (d + 120) + "ms"; }
+  });
+
+  /* 4. 趋势折线：依次描边 + 数据点弹出 */
+  root.querySelectorAll("#homeComparePanel .trend-svg-real polyline").forEach(function(pl, i){
+    var len = pl.getTotalLength();
+    pl.classList.add("wb-draw");
+    pl.style.strokeDasharray = len;
+    pl.style.strokeDashoffset = len;
+    pl.style.transitionDelay = (base + 420 + i * 140) + "ms";
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      if (token === wbAnimToken) pl.style.strokeDashoffset = "0";
+    });});
+  });
+  root.querySelectorAll("#homeComparePanel .trend-svg-real circle").forEach(function(c, i){
+    c.classList.add("wb-dot");
+    c.style.animationDelay = (base + 520 + i * 38) + "ms";
+  });
+
+  /* 5. 投诉/舆情 KPI 与分类条 */
+  root.querySelectorAll("#homeSentiment .k-val,#homeComplaintAnalysis .k-val," +
+                         "#homeComplaintAnalysis .s-val,#homeSentiment .s-val").forEach(function(el, i){
+    wbCountNode(el.firstChild, 850, base + 460 + i * 55, token);
+  });
+  root.querySelectorAll("#homeSentiment .sent-bar-fill,#homeComplaintAnalysis .ca-bar-fill,#homeGoals .bar span").forEach(function(el, i){
+    el.classList.add("wb-fill");
+    el.style.animationDelay = (base + 500 + i * 65) + "ms";
+  });
+  clearTimeout(wbFinishTimer);
+  wbFinishTimer = setTimeout(function(){ wbClearAnim(false); }, 2200);
+}
+function playHomeEntrance(){
+  if (wbReduced()) return;
+  cancelAnimationFrame(wbMotionRaf);
+  wbClearAnim(false);
+  var root = document.getElementById("section-home");
+  if (!root) return;
+  root.querySelectorAll(".notice,.card").forEach(function(c, i){
+    c.classList.add("wb-enter");
+    c.style.animationDelay = (i * 45) + "ms";
+  });
+  playHomeDataMotion({ entrance:true, keepEnter:true });
+  cancelAnimationFrame(wbMotionRaf);
+}
+function scheduleHomeMotion(){
+  if (wbReduced()) return;
+  cancelAnimationFrame(wbMotionRaf);
+  wbMotionRaf = requestAnimationFrame(function(){ playHomeDataMotion({ entrance:false, keepEnter:true }); });
+}
+playHomeEntrance();
+</script>
+</body>
+</html>

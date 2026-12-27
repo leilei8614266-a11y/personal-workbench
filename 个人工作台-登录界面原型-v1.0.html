@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="classic">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>个人工作台 · 登录界面原型 v1.0</title>
+<style>
+  /* 设计 Token 复用自 v4.1（四套主题联动），纯本地渲染 */
+  :root, :root[data-theme="classic"]{
+    --nav-bg:#17345c; --nav-bg-deep:#102746; --nav-text:#d6e2f2; --nav-muted:#9db4d0;
+    --nav-title:#ffffff; --nav-border:rgba(255,255,255,.08); --nav-local:#bfe3d4; --nav-dot:#43c790;
+    --bg:#f3f6fa; --card:#ffffff; --card-subtle:#fbfcfe; --line:#e3e9f2; --line-strong:#d2dce8;
+    --text:#1e2b3c; --text-strong:#1c2b3d; --muted:#5c6d82; --faint:#616e81;
+    --accent:#2563a8; --accent-hover:#1e548c; --accent-soft:#eaf2fc; --accent-border:#d3e3f7; --on-accent:#ffffff;
+    --ok:#1d7a5f; --ok-soft:#e8f6f0; --warn:#9e5e00; --warn-soft:#fff5e6;
+    --danger:#b53b3b; --danger-soft:#fdeeee; --danger-border:#efc9c9;
+    --shadow:0 1px 3px rgba(20,45,80,.06),0 1px 2px rgba(20,45,80,.04);
+    --card-shadow:0 18px 48px rgba(16,39,70,.10),0 2px 8px rgba(16,39,70,.05);
+    --bg-glow:#e4eefb; --focus-ring:#4d90d6; --radius:10px; --transition:180ms ease; color-scheme:light;
+  }
+  :root[data-theme="night"]{
+    --nav-bg:#080d16; --nav-bg-deep:#050911; --nav-text:#c2d2e8; --nav-muted:#8ba2c0;
+    --nav-title:#f1f6fd; --nav-border:rgba(255,255,255,.07); --nav-local:#8ee2c2; --nav-dot:#34d399;
+    --bg:#0b0f17; --card:#121a28; --card-subtle:#162033; --line:#25334b; --line-strong:#344763;
+    --text:#e4ecf8; --text-strong:#f3f7fd; --muted:#9aabc4; --faint:#8fa2bd;
+    --accent:#60a5fa; --accent-hover:#3b82f6; --accent-soft:#1b3355; --accent-border:#2b4e7e; --on-accent:#081426;
+    --ok:#34d399; --ok-soft:#12352e; --warn:#fbbf24; --warn-soft:#3b2a10;
+    --danger:#f87171; --danger-soft:#3e1d24; --danger-border:#6b2d36;
+    --shadow:0 1px 4px rgba(0,0,0,.28); --card-shadow:0 20px 56px rgba(0,0,0,.45);
+    --bg-glow:#13243d; --focus-ring:#93c5fd; color-scheme:dark;
+  }
+  :root[data-theme="forest"]{
+    --nav-bg:#103a35; --nav-bg-deep:#0b2b27; --nav-text:#cfe8e3; --nav-muted:#94bbb4;
+    --nav-title:#f2fbf9; --nav-border:rgba(255,255,255,.08); --nav-local:#a7e8d5; --nav-dot:#34d399;
+    --bg:#f1f6f4; --card:#ffffff; --card-subtle:#f7fbf9; --line:#d6e6e0; --line-strong:#bcd4cc;
+    --text:#17312c; --text-strong:#102823; --muted:#536f68; --faint:#576d67;
+    --accent:#0f766e; --accent-hover:#0b5d56; --accent-soft:#e2f4f0; --accent-border:#bce2d9; --on-accent:#ffffff;
+    --ok:#15803d; --ok-soft:#e7f6ed; --warn:#aa4e09; --warn-soft:#fef3e2;
+    --danger:#b91c1c; --danger-soft:#fdecec; --danger-border:#f2caca;
+    --shadow:0 1px 3px rgba(16,58,53,.06); --card-shadow:0 18px 48px rgba(11,43,39,.12);
+    --bg-glow:#dceee8; --focus-ring:#14b8a6; color-scheme:light;
+  }
+  :root[data-theme="amber"]{
+    --nav-bg:#4a2d1b; --nav-bg-deep:#362013; --nav-text:#f2dfcc; --nav-muted:#c9ab90;
+    --nav-title:#fff7ee; --nav-border:rgba(255,255,255,.09); --nav-local:#bfe6cf; --nav-dot:#4ade80;
+    --bg:#faf6f1; --card:#fffdf9; --card-subtle:#fdf9f4; --line:#e8dccd; --line-strong:#d7c4ad;
+    --text:#35271c; --text-strong:#2a1d13; --muted:#745d4b; --faint:#766351;
+    --accent:#ab550b; --accent-hover:#a44e08; --accent-soft:#fdeee0; --accent-border:#f2d3b5; --on-accent:#ffffff;
+    --ok:#1d7a5f; --ok-soft:#e8f6f0; --warn:#9e5e00; --warn-soft:#fff5e6;
+    --danger:#b53b3b; --danger-soft:#fdeeee; --danger-border:#efc9c9;
+    --shadow:0 1px 3px rgba(74,45,27,.06); --card-shadow:0 18px 48px rgba(54,32,19,.12);
+    --bg-glow:#f5e9d9; --focus-ring:#ea580c; color-scheme:light;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;min-height:100%;}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:radial-gradient(1100px 520px at 86% -8%, var(--bg-glow), transparent 68%), var(--bg);
+    background-attachment:fixed;color:var(--text);font-size:14px;line-height:1.55;min-width:1024px;
+    display:flex;flex-direction:column;transition:background-color var(--transition),color var(--transition);
+  }
+  button,input{font:inherit;color:inherit;}
+  button{cursor:pointer;}
+  :focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px;}
+
+  /* 顶部轻量主题切换，沿用 v4.1 四套主题 */
+  .topbar{display:flex;justify-content:flex-end;align-items:center;padding:18px 28px;gap:8px;}
+  .theme-trigger{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+    color:var(--muted);border-radius:6px;padding:5px 10px;font-size:12px;transition:all var(--transition);
+  }
+  .theme-trigger:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);}
+  .theme-trigger svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;}
+  .theme-menu{
+    display:none;position:absolute;top:52px;right:28px;width:186px;padding:6px;z-index:20;
+    background:var(--card);border:1px solid var(--line);border-radius:9px;box-shadow:var(--card-shadow);
+  }
+  .theme-menu.show{display:block;}
+  .theme-opt{
+    width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;
+    padding:8px 9px;border-radius:6px;text-align:left;font-size:12px;color:var(--text);
+  }
+  .theme-opt:hover,.theme-opt.active{background:var(--accent-soft);color:var(--accent);}
+  .theme-swatches{display:inline-flex;gap:2px;}
+  .theme-swatches i{width:10px;height:16px;border-radius:3px;border:1px solid var(--line);display:block;}
+  .theme-check{width:14px;height:14px;margin-left:auto;color:var(--accent);opacity:0;}
+  .theme-opt.active .theme-check{opacity:1;}
+
+  /* 居中登录卡片 */
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:0 24px 72px;}
+  .auth-card{
+    width:392px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--card-shadow);padding:30px 32px 26px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px;}
+  .avatar{
+    width:42px;height:42px;flex:0 0 42px;border-radius:11px;background:var(--nav-bg);color:var(--nav-title);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .avatar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .brand-title{font-size:17px;font-weight:700;color:var(--text-strong);letter-spacing:-.02em;}
+  .brand-sub{font-size:11px;color:var(--muted);margin-top:2px;}
+  .view-head{margin-bottom:18px;}
+  .view-title{font-size:19px;font-weight:700;color:var(--text-strong);margin:0;letter-spacing:-.02em;}
+  .view-desc{font-size:12px;color:var(--muted);margin:6px 0 0;}
+
+  .form-row{margin-bottom:14px;}
+  .form-row label{display:block;font-size:12px;font-weight:600;color:var(--text-body);margin-bottom:6px;}
+  .field{position:relative;}
+  .field input{
+    width:100%;height:40px;border:1px solid var(--line-strong);border-radius:7px;
+    background:var(--card-subtle);padding:0 12px;font-size:13px;color:var(--text-strong);
+    transition:border-color var(--transition),box-shadow var(--transition);
+  }
+  .field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);outline:none;}
+  .field input::placeholder{color:var(--faint);opacity:.75;}
+  .field.has-toggle input{padding-right:42px;}
+  .eye-btn{
+    position:absolute;right:6px;top:5px;width:30px;height:30px;border:0;background:transparent;
+    color:var(--muted);border-radius:5px;display:flex;align-items:center;justify-content:center;
+  }
+  .eye-btn:hover{background:var(--accent-soft);color:var(--accent);}
+  .eye-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .hint{font-size:11px;color:var(--faint);margin-top:5px;line-height:1.5;}
+  .alert{
+    display:none;margin-bottom:14px;padding:8px 11px;border-radius:6px;font-size:12px;
+    background:var(--danger-soft);border:1px solid var(--danger-border);color:var(--danger);
+  }
+  .alert.show{display:block;}
+  .btn{
+    width:100%;height:40px;border:1px solid var(--line-strong);border-radius:7px;
+    background:var(--card);font-size:13px;font-weight:600;color:var(--text);transition:all var(--transition);
+  }
+  .btn:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .btn.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent);}
+  .btn-row{display:flex;gap:8px;margin-top:8px;}
+  .link-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:12px;}
+  .link-btn{border:0;background:transparent;color:var(--accent);padding:0;font-size:12px;font-weight:600;}
+  .link-btn:hover{text-decoration:underline;}
+  .local-note{
+    display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:14px;
+    border-top:1px solid var(--line);font-size:11px;color:var(--muted);
+  }
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--nav-dot);display:inline-block;flex:0 0 6px;}
+
+  /* 登录成功后的主界面示意（仅用于演示修改密码与退出登录入口） */
+  .signed-panel{display:none;}
+  .signed-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;
+    color:var(--ok);background:var(--ok-soft);border-radius:99px;padding:3px 9px;margin-bottom:14px;
+  }
+  .signed-meta{
+    border:1px solid var(--line);background:var(--card-subtle);border-radius:8px;
+    padding:12px 14px;font-size:12px;color:var(--muted);margin-bottom:16px;
+  }
+  .signed-meta strong{color:var(--text-strong);font-weight:600;}
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(14px);
+    background:var(--nav-bg);color:var(--nav-title);padding:9px 16px;border-radius:7px;
+    font-size:12px;opacity:0;pointer-events:none;transition:all var(--transition);z-index:40;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .foot{text-align:center;font-size:11px;color:var(--faint);padding-bottom:18px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="theme-trigger" id="themeTrigger" onclick="toggleThemeMenu()" aria-label="切换主题">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    主题
+  </button>
+</div>
+<div class="theme-menu" id="themeMenu">
+  <button class="theme-opt" data-theme="classic" onclick="setTheme('classic')"><span class="theme-swatches"><i style="background:#17345c"></i><i style="background:#2563a8"></i></span>经典深蓝<span class="theme-check">✓</span></button>
+  <button class="theme-opt" data-theme="night" onclick="setTheme('night')"><span class="theme-swatches"><i style="background:#080d16"></i><i style="background:#60a5fa"></i></span>暮夜暗色<span class="theme-check">✓</span></button>
+  <button class="theme-opt" data-theme="forest" onclick="setTheme('forest')"><span class="theme-swatches"><i style="background:#103a35"></i><i style="background:#0f766e"></i></span>墨绿松石<span class="theme-check">✓</span></button>
+  <button class="theme-opt" data-theme="amber" onclick="setTheme('amber')"><span class="theme-swatches"><i style="background:#4a2d1b"></i><i style="background:#ab550b"></i></span>暖阳琥珀<span class="theme-check">✓</span></button>
+</div>
+
+<main class="stage">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M9 11v5M15 11v5"/></svg></div>
+      <div>
+        <div class="brand-title" id="brandTitle">个人工作台</div>
+        <div class="brand-sub">行李业务版 · 本地单机访问</div>
+      </div>
+    </div>
+
+    <!-- 视图一：首次登录设置 -->
+    <section id="viewSetup">
+      <div class="view-head">
+        <h1 class="view-title">首次登录设置</h1>
+        <p class="view-desc">首次使用请设置本机登录凭据，之后须凭此进入工作台。</p>
+      </div>
+      <div class="alert" id="setupAlert"></div>
+      <div class="form-row">
+        <label for="setupUser">用户名</label>
+        <div class="field"><input type="text" id="setupUser" autocomplete="username" placeholder="请输入用户名"></div>
+      </div>
+      <div class="form-row">
+        <label for="setupPwd">密码</label>
+        <div class="field has-toggle">
+          <input type="password" id="setupPwd" autocomplete="new-password" placeholder="请输入密码">
+          <button type="button" class="eye-btn" onclick="togglePwd('setupPwd', this)" aria-label="显示或隐藏密码"></button>
+        </div>
+        <div class="hint">复杂度规则待确认；原型建议不少于 8 位且包含字母与数字。</div>
+      </div>
+      <div class="form-row">
+        <label for="setupPwd2">确认密码</label>
+        <div class="field has-toggle">
+          <input type="password" id="setupPwd2" autocomplete="new-password" placeholder="请再次输入密码">
+          <button type="button" class="eye-btn" onclick="togglePwd('setupPwd2', this)" aria-label="显示或隐藏密码"></button>
+        </div>
+      </div>
+      <button class="btn primary" onclick="doSetup()">完成设置并进入工作台</button>
+      <div class="local-note"><span class="dot"></span>凭据仅保存在本机，不上传云端、不向外发送</div>
+    </section>
+
+    <!-- 视图二：常规登录 -->
+    <section id="viewLogin" style="display:none;">
+      <div class="view-head">
+        <h1 class="view-title">登录个人工作台</h1>
+        <p class="view-desc">请输入本机用户名和密码。</p>
+      </div>
+      <div class="alert" id="loginAlert"></div>
+      <div class="form-row">
+        <label for="loginUser">用户名</label>
+        <div class="field"><input type="text" id="loginUser" autocomplete="username" placeholder="请输入用户名"></div>
+      </div>
+      <div class="form-row">
+        <label for="loginPwd">密码</label>
+        <div class="field has-toggle">
+          <input type="password" id="loginPwd" autocomplete="current-password" placeholder="请输入密码">
+          <button type="button" class="eye-btn" onclick="togglePwd('loginPwd', this)" aria-label="显示或隐藏密码"></button>
+        </div>
+      </div>
+      <button class="btn primary" onclick="doLogin()">登录</button>
+      <div class="link-row">
+        <span style="color:var(--muted);">单人本机使用，无云端找回</span>
+        <button class="link-btn" onclick="resetDemo()">重置演示凭据</button>
+      </div>
+      <div class="local-note"><span class="dot"></span>本地闭环 · 数据仅留在本机</div>
+    </section>
+
+    <!-- 视图三：修改密码（登录后进入） -->
+    <section id="viewChange" style="display:none;">
+      <div class="view-head">
+        <h1 class="view-title">修改密码</h1>
+        <p class="view-desc">验证原密码后设置新密码，新密码仅在本机生效。</p>
+      </div>
+      <div class="alert" id="changeAlert"></div>
+      <div class="form-row">
+        <label for="oldPwd">原密码</label>
+        <div class="field has-toggle">
+          <input type="password" id="oldPwd" autocomplete="current-password" placeholder="请输入原密码">
+          <button type="button" class="eye-btn" onclick="togglePwd('oldPwd', this)" aria-label="显示或隐藏密码"></button>
+        </div>
+      </div>
+      <div class="form-row">
+        <label for="newPwd">新密码</label>
+        <div class="field has-toggle">
+          <input type="password" id="newPwd" autocomplete="new-password" placeholder="请输入新密码">
+          <button type="button" class="eye-btn" onclick="togglePwd('newPwd', this)" aria-label="显示或隐藏密码"></button>
+        </div>
+        <div class="hint">复杂度规则待确认；原型建议不少于 8 位且包含字母与数字。</div>
+      </div>
+      <div class="form-row">
+        <label for="newPwd2">确认新密码</label>
+        <div class="field has-toggle">
+          <input type="password" id="newPwd2" autocomplete="new-password" placeholder="请再次输入新密码">
+          <button type="button" class="eye-btn" onclick="togglePwd('newPwd2', this)" aria-label="显示或隐藏密码"></button>
+        </div>
+      </div>
+      <button class="btn primary" onclick="doChange()">保存新密码</button>
+      <div class="btn-row"><button class="btn" onclick="showView('signed')">返回工作台</button></div>
+    </section>
+
+    <!-- 视图四：已登录主界面示意（提供修改密码与退出登录入口） -->
+    <section id="viewSigned" class="signed-panel">
+      <span class="signed-badge"><span class="dot"></span>已登录 · 本机会话有效</span>
+      <div class="view-head">
+        <h1 class="view-title">已进入个人工作台</h1>
+        <p class="view-desc">此处为主界面示意，仅用于演示「账号与安全」与退出登录入口。</p>
+      </div>
+      <div class="signed-meta">当前用户：<strong id="signedUser">—</strong><br>入口建议：系统设置 → 账号与安全 → 修改密码；侧栏底部 → 退出登录（位置待确认）。</div>
+      <button class="btn primary" onclick="showView('change')">修改密码</button>
+      <div class="btn-row"><button class="btn" onclick="doLogout()">退出登录</button></div>
+      <div class="local-note"><span class="dot"></span>退出后会话失效，本机业务数据保持不变</div>
+    </section>
+  </div>
+</main>
+
+<div class="foot">个人工作台 · 登录模块原型 v1.0 ｜ 风格参考 v4.1 ｜ 凭据仅用于本机界面演示</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* 主题切换（沿用 v4.1 四套主题 Token） */
+var THEMES = ["classic", "night", "forest", "amber"];
+function setTheme(t){
+  if (THEMES.indexOf(t) < 0) t = "classic";
+  document.documentElement.setAttribute("data-theme", t);
+  try { localStorage.setItem("workbench_login_theme", t); } catch(e) {}
+  document.querySelectorAll(".theme-opt").forEach(function(b){
+    b.classList.toggle("active", b.dataset.theme === t);
+  });
+  document.getElementById("themeMenu").classList.remove("show");
+}
+function toggleThemeMenu(){ document.getElementById("themeMenu").classList.toggle("show"); }
+document.addEventListener("click", function(e){
+  if (!e.target.closest("#themeMenu") && !e.target.closest("#themeTrigger")){
+    document.getElementById("themeMenu").classList.remove("show");
+  }
+});
+
+/* 演示凭据：仅保存在本机浏览器，不作为生产密码存储方案 */
+var CRED_KEY = "workbench_login_demo_cred";
+var sessKey = "workbench_login_demo_session";
+function hashText(str){
+  /* 优先使用 Web Crypto SHA-256（异步在 saveCredential 中）；此处提供同步降级摘要，仅用于原型演示 */
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++){
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return "demo-" + (h >>> 0).toString(16);
+}
+function sha256(str){
+  if (window.crypto && window.crypto.subtle && window.TextEncoder){
+    return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+      return "sha256-" + Array.prototype.map.call(new Uint8Array(buf), function(b){
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+  return Promise.resolve(hashText(str));
+}
+function getCred(){
+  try {
+    var raw = localStorage.getItem(CRED_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch(e) { return null; }
+}
+function saveCredential(user, pwd){
+  var salt = String(Date.now()) + "-local-demo";
+  return sha256(salt + ":" + pwd).then(function(digest){
+    try { localStorage.setItem(CRED_KEY, JSON.stringify({ username:user, salt:salt, digest:digest })); } catch(e) {}
+  });
+}
+function verifyPwd(cred, pwd){
+  if (!cred) return Promise.resolve(false);
+  return sha256(cred.salt + ":" + pwd).then(function(d){ return d === cred.digest; });
+}
+function isSigned(){ try { return localStorage.getItem(sessKey) === "1"; } catch(e) { return false; } }
+function setSigned(v){ try { if (v) localStorage.setItem(sessKey, "1"); else localStorage.removeItem(sessKey); } catch(e) {} }
+
+/* 视图与表单交互 */
+function showView(name){
+  ["setup", "login", "change", "signed"].forEach(function(v){
+    var el = document.getElementById("view" + v.charAt(0).toUpperCase() + v.slice(1));
+    if (el) el.style.display = (v === name ? "block" : "none");
+  });
+  ["setupAlert", "loginAlert", "changeAlert"].forEach(function(id){
+    document.getElementById(id).classList.remove("show");
+  });
+}
+function alertMsg(id, msg){
+  var el = document.getElementById(id);
+  el.textContent = msg;
+  el.classList.add("show");
+}
+function toast(msg){
+  var el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.classList.remove("show"); }, 2400);
+}
+var EYE_OPEN = '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="2.6"/></svg>';
+var EYE_OFF = '<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.9 10.9 0 0 1 12 6c6.4 0 10 6 10 6a16 16 0 0 1-3.1 3.5"/><path d="M6.3 8.2C3.7 9.9 2 12 2 12s3.6 6 10 6c1.2 0 2.3-.2 3.3-.5"/></svg>';
+function renderEyes(){
+  document.querySelectorAll(".eye-btn").forEach(function(b){ b.innerHTML = EYE_OPEN; });
+}
+function togglePwd(id, btn){
+  var inp = document.getElementById(id);
+  if (inp.type === "password"){ inp.type = "text"; btn.innerHTML = EYE_OFF; }
+  else { inp.type = "password"; btn.innerHTML = EYE_OPEN; }
+}
+function validPwd(p){
+  return p.length >= 8 && /[A-Za-z]/.test(p) && /[0-9]/.test(p);
+}
+function doSetup(){
+  var u = document.getElementById("setupUser").value.trim();
+  var p = document.getElementById("setupPwd").value;
+  var p2 = document.getElementById("setupPwd2").value;
+  if (!u){ alertMsg("setupAlert", "请输入用户名。"); return; }
+  if (!validPwd(p)){ alertMsg("setupAlert", "密码需不少于 8 位，且同时包含字母与数字（建议规则，待确认）。"); return; }
+  if (p !== p2){ alertMsg("setupAlert", "两次输入的密码不一致，请重新确认。"); return; }
+  saveCredential(u, p).then(function(){
+    setSigned(true);
+    document.getElementById("signedUser").textContent = u;
+    showView("signed");
+    toast("首次设置完成，已进入工作台");
+  });
+}
+function doLogin(){
+  var u = document.getElementById("loginUser").value.trim();
+  var p = document.getElementById("loginPwd").value;
+  var cred = getCred();
+  if (!u || !p){ alertMsg("loginAlert", "请输入用户名和密码。"); return; }
+  if (!cred){ alertMsg("loginAlert", "本机尚无登录凭据，请重置演示凭据后重新设置。"); return; }
+  verifyPwd(cred, p).then(function(ok){
+    if (!ok || cred.username !== u){ alertMsg("loginAlert", "用户名或密码错误，请重试。"); return; }
+    setSigned(true);
+    document.getElementById("signedUser").textContent = u;
+    showView("signed");
+    toast("登录成功");
+  });
+}
+function doChange(){
+  var cred = getCred();
+  var oldP = document.getElementById("oldPwd").value;
+  var newP = document.getElementById("newPwd").value;
+  var newP2 = document.getElementById("newPwd2").value;
+  if (!oldP || !newP || !newP2){ alertMsg("changeAlert", "请完整填写原密码、新密码与确认新密码。"); return; }
+  if (!validPwd(newP)){ alertMsg("changeAlert", "新密码需不少于 8 位，且同时包含字母与数字（建议规则，待确认）。"); return; }
+  if (newP !== newP2){ alertMsg("changeAlert", "两次输入的新密码不一致，请重新确认。"); return; }
+  verifyPwd(cred, oldP).then(function(ok){
+    if (!ok){ alertMsg("changeAlert", "原密码不正确，请重新输入。"); return; }
+    return saveCredential(cred.username, newP).then(function(){
+      setSigned(false);
+      showView("login");
+      document.getElementById("loginUser").value = cred.username;
+      toast("密码已更新，请使用新密码重新登录");
+    });
+  });
+}
+function doLogout(){
+  setSigned(false);
+  showView("login");
+  document.getElementById("loginPwd").value = "";
+  toast("已退出登录");
+}
+function resetDemo(){
+  try {
+    localStorage.removeItem(CRED_KEY);
+    localStorage.removeItem(sessKey);
+  } catch(e) {}
+  showView("setup");
+  toast("演示凭据已重置，请重新进行首次设置");
+}
+
+/* 启动：按本机凭据状态与会话决定落地视图 */
+(function init(){
+  renderEyes();
+  try {
+    var t = localStorage.getItem("workbench_login_theme");
+    if (t) setTheme(t); else setTheme("classic");
+  } catch(e) { setTheme("classic"); }
+  var cred = getCred();
+  if (!cred){ showView("setup"); }
+  else if (isSigned()){
+    document.getElementById("signedUser").textContent = cred.username;
+    showView("signed");
+  } else { showView("login"); }
+})();
+</script>
+</body>
+</html>
